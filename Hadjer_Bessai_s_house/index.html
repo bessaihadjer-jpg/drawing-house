@@ -1,0 +1,3330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hadjer Bessai — Atelier &amp; Illustration</title>
+<meta name="description" content="Step off a quiet street into Hadjer Bessai's illustrated art studio, with a piece of art in every corner, looping 2D animations, sketch studies, and a postcard desk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&family=Montserrat:ital,wght@0,300;0,400;0,500;1,300&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  /* Signature Typography */
+  --sign:'La Belle Aurore',cursive;
+  --sans:'Montserrat',system-ui,-apple-system,sans-serif;
+
+  /* Soft Architectural Palette */
+  --ink:#161616;
+  --muted:#595652;
+  --paper:#F7F3EC;
+  --surface:#FFFDF9;
+  --line:rgba(74,69,61,.16);
+  --sage:#647667;
+  --sage-dark:#4D5D50;
+  --sage-light:#7C8F7F;
+  --awning:#98524C;
+  --awning-cream:#F4ECE2;
+  --slate:#6E7C87;
+  --clay:#B98C78;
+  --brass:#B89968;
+  --wood:#A7896A;
+  --wood-light:#DECDB8;
+  --wood-dark:#7E654B;
+
+  /* Sky (Morning default, toggles to Dusk) */
+  --sky-top:#CFDCE0;
+  --sky-mid:#E4E8E6;
+  --sky-low:#F2EFE8;
+  --street-tone:#DBD4C8;
+  --curb:#EAE3D7;
+  --scene-ink:#161616;
+  --scene-muted:#595652;
+  --lamp-glow:0;
+  --win-glow:rgba(255,232,188,.16);
+}
+
+body.dusk{
+  --sky-top:#263442;
+  --sky-mid:#455766;
+  --sky-low:#798690;
+  --street-tone:#3B4148;
+  --curb:#595D61;
+  --scene-ink:#FAF5EC;
+  --scene-muted:#D5CFC4;
+  --lamp-glow:1;
+  --win-glow:rgba(255,212,138,.42);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font:300 14px/1.75 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+
+button,a{font:inherit;color:inherit;text-decoration:none}
+button{background:none;border:0;padding:0;cursor:pointer}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--awning);outline-offset:3px}
+
+/* Gentle watercolor paper grain */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:80;
+  opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+/* Top Bar — stays crisp & airy matching screenshot */
+.topbar{
+  position:fixed;
+  top:0;
+  left:0;
+  right:0;
+  height:62px;
+  z-index:40;
+  background:rgba(250,247,242,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 clamp(16px,3.5vw,38px);
+  gap:14px;
+}
+.brand{
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  white-space:nowrap;
+}
+.brand-sign{
+  font:400 28px/1 var(--sign);
+  color:#161616;
+  transform:translateY(3px);
+}
+.brand-tag{
+  font:500 10px/1 var(--sans);
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.top-controls{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:7px 14px;
+  border-radius:40px;
+  background:rgba(255,253,249,.9);
+  border:1px solid rgba(74,69,61,.18);
+  font:400 11px/1 var(--sans);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:#4A453D;
+  transition:border-color .2s,background .2s,color .2s;
+  white-space:nowrap;
+}
+.pill:hover{border-color:rgba(74,69,61,.45);color:var(--ink)}
+.pill.active{background:#161616;border-color:#161616;color:var(--surface)}
+
+/* View Stages */
+.view{
+  position:fixed;
+  top:62px;
+  left:0;
+  right:0;
+  bottom:0;
+  transition:opacity .55s ease,transform .65s cubic-bezier(.22,1,.36,1),visibility .55s;
+}
+.view.hidden{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+/* =========================================================
+   ACT 1: THE STREET & STUDIO FACADE
+   ========================================================= */
+#street{
+  background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 58%,var(--sky-low) 100%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  overflow:hidden;
+  transition:background .8s ease,opacity .55s ease,transform .65s cubic-bezier(.22,1,.36,1),visibility .55s;
+}
+#street.zooming{
+  transform:scale(1.14);
+  opacity:0;
+}
+
+/* Subtle twilight stars */
+.stars{
+  position:absolute;
+  inset:0 0 38% 0;
+  pointer-events:none;
+  opacity:var(--lamp-glow);
+  transition:opacity .9s ease;
+  background-image:
+    radial-gradient(1.2px 1.2px at 14% 18%,rgba(255,250,235,.85),transparent),
+    radial-gradient(1px 1px at 26% 32%,rgba(255,250,235,.7),transparent),
+    radial-gradient(1.4px 1.4px at 41% 14%,rgba(255,250,235,.8),transparent),
+    radial-gradient(1px 1px at 59% 22%,rgba(255,250,235,.65),transparent),
+    radial-gradient(1.5px 1.5px at 74% 12%,rgba(255,250,235,.85),transparent),
+    radial-gradient(1px 1px at 86% 29%,rgba(255,250,235,.7),transparent),
+    radial-gradient(1.2px 1.2px at 34% 48%,rgba(255,250,235,.5),transparent),
+    radial-gradient(1.2px 1.2px at 79% 46%,rgba(255,250,235,.55),transparent);
+}
+
+/* Quiet cloud wash in morning */
+.clouds{
+  position:absolute;
+  inset:0 0 45% 0;
+  pointer-events:none;
+  opacity:calc(1 - var(--lamp-glow));
+  transition:opacity .9s ease;
+  background:
+    radial-gradient(240px 62px at 20% 24%,rgba(255,253,249,.65),transparent 72%),
+    radial-gradient(300px 70px at 78% 18%,rgba(255,253,249,.58),transparent 72%),
+    radial-gradient(190px 48px at 56% 38%,rgba(255,253,249,.45),transparent 70%);
+}
+
+/* Subtle street title floating high in sky */
+.street-intro{
+  position:absolute;
+  top:clamp(14px,2.8vh,30px);
+  left:50%;
+  transform:translateX(-50%);
+  text-align:center;
+  z-index:5;
+  width:min(92vw,520px);
+  pointer-events:none;
+}
+.street-intro h1{
+  font:400 clamp(38px,5.2vw,60px)/1.12 var(--sign);
+  color:var(--scene-ink);
+  margin:0;
+  transition:color .6s;
+}
+.street-intro p{
+  font:300 12.5px/1.6 var(--sans);
+  letter-spacing:.03em;
+  color:var(--scene-muted);
+  margin:2px 0 0;
+  transition:color .6s;
+}
+
+/* The row of buildings */
+.street-stage{
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  width:100%;
+  max-width:1160px;
+  padding:0 16px;
+  z-index:3;
+}
+
+/* Neighbor Buildings (flanking the center studio) */
+.neighbor{
+  position:relative;
+  flex:0 0 230px;
+  height:min(58vh,430px);
+  min-height:300px;
+  border:1px solid rgba(40,36,30,.14);
+  border-bottom:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:28px 22px 0;
+  box-shadow:inset 0 12px 24px rgba(0,0,0,.04);
+}
+.neighbor.left{
+  background:linear-gradient(180deg,#7B8993 0%,#6E7C87 100%);
+  margin-right:-1px;
+}
+.neighbor.right{
+  background:linear-gradient(180deg,#C59B87 0%,#B98C78 100%);
+  margin-left:-1px;
+  height:min(53vh,395px);
+}
+.neighbor::before{
+  content:"";
+  position:absolute;
+  top:-14px;
+  left:-6px;
+  right:-6px;
+  height:14px;
+  background:#E9E2D7;
+  border:1px solid rgba(40,36,30,.14);
+  border-radius:2px 2px 0 0;
+}
+.n-win-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.n-shutter-win{
+  aspect-ratio:3/4;
+  border-radius:999px 999px 2px 2px;
+  background:rgba(44,50,56,.34);
+  border:3px solid rgba(244,239,231,.72);
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 0 18px var(--win-glow);
+  transition:box-shadow .6s,background .6s;
+}
+body.dusk .n-shutter-win{background:rgba(248,219,165,.42)}
+.n-shutter-win::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(to right,transparent 48%,rgba(244,239,231,.55) 48%,rgba(244,239,231,.55) 52%,transparent 52%),
+    linear-gradient(to bottom,transparent 54%,rgba(244,239,231,.55) 54%,rgba(244,239,231,.55) 57%,transparent 57%);
+}
+.n-art-win{
+  width:100%;
+  aspect-ratio:4/3;
+  margin-bottom:26px;
+  border-radius:999px 999px 2px 2px;
+  border:4px solid rgba(244,239,231,.82);
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 0 28px var(--win-glow);
+  transition:transform .3s,box-shadow .6s;
+}
+.n-art-win:hover{transform:translateY(-2px)}
+
+/* Center Hero: HADJER'S ART STUDIO TOWNHOUSE */
+.studio-bldg{
+  position:relative;
+  flex:0 0 clamp(320px,38vw,460px);
+  height:min(70vh,520px);
+  min-height:390px;
+  background:linear-gradient(180deg,#6E8071 0%,#617364 62%,#58695B 100%);
+  border:1px solid rgba(40,46,40,.22);
+  border-bottom:0;
+  z-index:4;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:22px 24px 0;
+  box-shadow:0 -6px 32px rgba(34,38,34,.08);
+}
+
+/* Ornate Roof Cornice + Attic Dormer */
+.cornice{
+  position:absolute;
+  top:-16px;
+  left:-8px;
+  right:-8px;
+  height:16px;
+  background:#EFE9DF;
+  border:1px solid rgba(46,42,36,.18);
+  border-bottom:3px solid rgba(74,69,61,.18);
+  border-radius:3px 3px 0 0;
+}
+.cornice::after{
+  content:"";
+  position:absolute;
+  left:10px;
+  right:10px;
+  bottom:3px;
+  height:3px;
+  background:repeating-linear-gradient(90deg,rgba(74,69,61,.18) 0 4px,transparent 4px 12px);
+}
+.dormer{
+  position:absolute;
+  top:-78px;
+  left:50%;
+  transform:translateX(-50%);
+  width:92px;
+  height:64px;
+  background:#6D7E70;
+  border:1px solid rgba(46,42,36,.18);
+  border-bottom:0;
+  border-radius:46px 46px 0 0;
+  padding:9px 11px 0;
+  box-shadow:inset 0 2px 0 rgba(255,253,249,.25);
+}
+.dormer-roof{
+  position:absolute;
+  top:-18px;
+  left:50%;
+  transform:translateX(-50%);
+  width:18px;
+  height:18px;
+  border:1px solid rgba(46,42,36,.2);
+  background:#EFE9DF;
+  border-radius:50%;
+}
+.dormer-win{
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:36px 36px 0 0;
+  overflow:hidden;
+  border:3px solid #F2ECE3;
+  position:relative;
+  box-shadow:0 0 24px var(--win-glow);
+}
+
+/* Upper floor arched windows */
+.upper-floor{
+  display:grid;
+  grid-template-columns:1fr 1.15fr 1fr;
+  gap:14px;
+  align-items:end;
+  padding-top:6px;
+}
+.facade-win{
+  position:relative;
+  aspect-ratio:3/4;
+  border-radius:999px 999px 3px 3px;
+  border:4px solid #F3ECE2;
+  background:#3E4842;
+  overflow:hidden;
+  box-shadow:0 6px 14px -8px rgba(24,28,24,.32),0 0 22px var(--win-glow);
+  transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .4s;
+}
+.facade-win:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 20px -8px rgba(24,28,24,.38),0 0 32px rgba(255,222,158,.5);
+}
+.facade-win .mullion{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:3;
+  border-bottom:3px solid rgba(243,236,226,.7);
+  background:
+    linear-gradient(to right,transparent 48.5%,rgba(243,236,226,.65) 48.5%,rgba(243,236,226,.65) 51.5%,transparent 51.5%),
+    linear-gradient(to bottom,transparent 56%,rgba(243,236,226,.65) 56%,rgba(243,236,226,.65) 58.5%,transparent 58.5%);
+}
+.facade-win::after{
+  content:"";
+  position:absolute;
+  inset:auto 0 0 0;
+  height:5px;
+  background:#EDE6DA;
+  z-index:4;
+}
+.win-tip{
+  position:absolute;
+  left:50%;
+  bottom:8px;
+  transform:translateX(-50%) translateY(6px);
+  background:rgba(22,22,22,.78);
+  color:#FAF7F2;
+  font:400 8.5px/1 var(--sans);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  padding:4px 8px;
+  border-radius:20px;
+  white-space:nowrap;
+  opacity:0;
+  transition:opacity .25s,transform .25s;
+  z-index:5;
+  pointer-events:none;
+}
+.facade-win:hover .win-tip,.n-art-win:hover .win-tip,.dormer-win:hover .win-tip{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+}
+
+/* Shared art fill + sketch crossfade */
+.art-fill{
+  position:relative;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+.art-fill img,.art-fill video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.art-fill .sk{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity .45s ease;
+  z-index:2;
+}
+body.sketch-mode .art-fill .sk{opacity:1}
+
+/* Divider band between floors */
+.floor-belt{
+  height:8px;
+  margin:10px -24px 0;
+  background:#ECE5D9;
+  border-top:1px solid rgba(58,52,44,.12);
+  border-bottom:1px solid rgba(58,52,44,.18);
+}
+
+/* Scalloped Burgundy Awning */
+.awning-wrap{
+  position:relative;
+  margin:0 -18px;
+  z-index:5;
+  text-align:center;
+}
+.awning-body{
+  position:relative;
+  height:48px;
+  background:repeating-linear-gradient(90deg,var(--awning) 0 28px,#A35E57 28px 30px,var(--awning) 30px 58px);
+  border-top:2px solid rgba(255,244,230,.28);
+  border-radius:4px 4px 0 0;
+  box-shadow:0 8px 18px -8px rgba(32,20,18,.32);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.awning-sign{
+  font:400 26px/1 var(--sign);
+  color:#FAF2E7;
+  text-shadow:0 1px 4px rgba(35,16,14,.35);
+  transform:translateY(2px);
+  letter-spacing:.01em;
+}
+.awning-scallop{
+  display:block;
+  width:100%;
+  height:14px;
+}
+
+/* Ground floor: Bay window | OPEN Arched Doors | Small window + Brass Letterbox */
+.ground-floor{
+  flex:1;
+  display:grid;
+  grid-template-columns:1fr 1.16fr .82fr;
+  gap:14px;
+  align-items:end;
+  padding:8px 0 0;
+  position:relative;
+}
+.shop-bay{
+  position:relative;
+  height:76%;
+  min-height:118px;
+  border:4px solid #F2ECE2;
+  border-bottom:8px solid #E5DDD0;
+  border-radius:6px 6px 2px 2px;
+  overflow:hidden;
+  margin-bottom:24px;
+  box-shadow:0 8px 18px -10px rgba(24,24,20,.28),0 0 26px var(--win-glow);
+  transition:transform .3s;
+}
+.shop-bay:hover{transform:translateY(-2px)}
+
+/* The Open Arched Double Doorway */
+.doorway{
+  position:relative;
+  height:94%;
+  min-height:152px;
+  background:#F6EFE4;
+  border:5px solid #F0E8DC;
+  border-bottom:0;
+  border-radius:999px 999px 0 0;
+  overflow:hidden;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  box-shadow:inset 0 12px 28px rgba(84,68,52,.2),0 0 34px rgba(255,228,176,.35);
+  transition:box-shadow .35s;
+}
+.doorway:hover{box-shadow:inset 0 6px 22px rgba(84,68,52,.12),0 0 46px rgba(255,228,176,.65)}
+.door-interior{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  background:radial-gradient(circle at 50% 42%,#FFFBF2 0%,#F2E7D5 66%,#E3D4BC 100%);
+  padding-bottom:20px;
+}
+.door-mini-frame{
+  width:46%;
+  aspect-ratio:3/4;
+  border:3px solid #FFFDF9;
+  box-shadow:0 4px 12px rgba(64,52,38,.18);
+  overflow:hidden;
+  margin-bottom:8px;
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+}
+.doorway:hover .door-mini-frame{transform:scale(1.06)}
+.door-leaf{
+  position:absolute;
+  top:18%;
+  bottom:0;
+  width:24%;
+  background:linear-gradient(180deg,#8A6E53 0%,#775D45 100%);
+  border:1px solid rgba(255,244,228,.35);
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+  z-index:2;
+}
+.door-leaf::after{
+  content:"";
+  position:absolute;
+  top:52%;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#D8B982;
+}
+.door-leaf.l{left:0;transform-origin:left center}
+.door-leaf.l::after{right:4px}
+.door-leaf.r{right:0;transform-origin:right center}
+.door-leaf.r::after{left:4px}
+.doorway:hover .door-leaf.l{transform:perspective(220px) rotateY(-28deg)}
+.doorway:hover .door-leaf.r{transform:perspective(220px) rotateY(28deg)}
+.door-cta{
+  position:relative;
+  z-index:3;
+  background:rgba(255,253,249,.94);
+  border:1px solid rgba(74,69,61,.2);
+  padding:4px 10px;
+  border-radius:30px;
+  font:500 9px/1 var(--sans);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#161616;
+  margin-bottom:-6px;
+}
+
+/* Right bay: small framed display window + letterbox */
+.right-bay{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  gap:10px;
+  padding-bottom:26px;
+}
+.mini-display{
+  width:100%;
+  aspect-ratio:3/4;
+  border-radius:999px 999px 3px 3px;
+  border:4px solid #F2ECE2;
+  overflow:hidden;
+  position:relative;
+  box-shadow:0 6px 14px -8px rgba(24,24,20,.28),0 0 20px var(--win-glow);
+}
+.letterbox{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:#B49464;
+  border:1px solid rgba(64,50,30,.28);
+  color:#FFFDF8;
+  padding:5px 10px;
+  border-radius:4px 4px 2px 2px;
+  font:500 8.5px/1 var(--sans);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  box-shadow:0 4px 10px -4px rgba(34,26,16,.3);
+  transition:transform .25s,background .25s;
+}
+.letterbox:hover{transform:translateY(-2px);background:#98524C}
+
+/* Potted Olive / Cypress Trees flanking the studio door */
+.pot-tree{
+  position:absolute;
+  bottom:0;
+  width:30px;
+  height:54px;
+  pointer-events:none;
+  z-index:6;
+}
+.pot-tree.l{left:-15px}
+.pot-tree.r{right:-15px}
+
+/* Streetlamp (toggles Morning / Evening) */
+.lamp-btn{
+  position:absolute;
+  left:calc(50% - clamp(175px,21vw,255px));
+  bottom:34px;
+  width:46px;
+  height:200px;
+  z-index:7;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  pointer-events:auto;
+}
+.lamp-halo{
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,224,154,.46) 0%,rgba(255,224,154,0) 70%);
+  opacity:var(--lamp-glow);
+  pointer-events:none;
+  transition:opacity .7s ease;
+}
+.lamp-btn:hover .lamp-halo{opacity:calc(var(--lamp-glow) + .25)}
+
+/* Sidewalk ground */
+.sidewalk{
+  width:100%;
+  height:54px;
+  background:linear-gradient(180deg,var(--curb) 0%,var(--curb) 34%,var(--street-tone) 34%,var(--street-tone) 100%);
+  border-top:1px solid rgba(58,52,44,.16);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  z-index:4;
+  transition:background .8s ease;
+}
+.sidewalk-cta{
+  padding:8px 20px;
+  border-radius:40px;
+  background:rgba(255,253,249,.94);
+  border:1px solid rgba(74,69,61,.2);
+  font:500 10.5px/1 var(--sans);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#161616;
+  box-shadow:0 4px 14px -8px rgba(32,28,22,.28);
+  transition:background .25s,color .25s,border-color .25s;
+}
+.sidewalk-cta:hover{background:#161616;color:var(--surface);border-color:#161616}
+.sidewalk-note{
+  font:300 11px/1 var(--sans);
+  letter-spacing:.08em;
+  color:var(--muted);
+}
+body.dusk .sidewalk-note{color:#E6E1D7}
+
+/* Subtle snow in dusk inside street sky */
+.street-snow{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:2;
+  opacity:var(--lamp-glow);
+  transition:opacity 1s ease;
+  overflow:hidden;
+}
+.flake{
+  position:absolute;
+  top:-10px;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:rgba(255,252,245,.75);
+  animation:drift linear infinite;
+}
+@keyframes drift{
+  to{transform:translate(28px,105vh)}
+}
+
+/* =========================================================
+   ACT 2: INSIDE THE ART STUDIO (4 CONNECTED CORNERS)
+   ========================================================= */
+#studio{
+  background:var(--paper);
+  display:flex;
+  flex-direction:column;
+}
+
+.studio-track{
+  flex:1;
+  display:flex;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  cursor:grab;
+  min-height:0;
+}
+.studio-track::-webkit-scrollbar{display:none}
+.studio-track.dragging{cursor:grabbing;scroll-behavior:auto}
+
+.corner{
+  position:relative;
+  flex:0 0 clamp(860px,84vw,1220px);
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:clamp(24px,4vh,42px) clamp(28px,5vw,68px) 0;
+  border-right:1px solid rgba(90,78,64,.12);
+  overflow:hidden;
+}
+.corner::before{
+  content:"";
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:0;
+  width:38px;
+  background:linear-gradient(90deg,rgba(90,78,64,.055),transparent);
+  pointer-events:none;
+}
+.c-gallery{background:linear-gradient(180deg,#F5EEE5 0%,#EFE6D9 82%)}
+.c-window {background:linear-gradient(180deg,#EEEBE6 0%,#E5E2DC 82%)}
+.c-desk   {background:linear-gradient(180deg,#F4F0E7 0%,#ECE6D9 82%)}
+.c-balcony{background:linear-gradient(180deg,#EAEFF0 0%,#E1E7E8 82%)}
+
+/* Corner Architectural Header */
+.corner-head{
+  position:relative;
+  z-index:4;
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:16px;
+}
+.corner-num{
+  font:500 10px/1 var(--sans);
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.corner-title{
+  font:400 clamp(28px,3.2vw,42px)/1.1 var(--sign);
+  color:#161616;
+  margin:4px 0 0;
+}
+.corner-hint{
+  font:300 11.5px/1.4 var(--sans);
+  color:var(--muted);
+  text-align:right;
+}
+
+/* Softly Framed Artworks */
+.frame-unit{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  background:none;
+  transition:transform .38s cubic-bezier(.22,1,.36,1);
+}
+.frame-unit:hover{transform:translateY(-6px)}
+.soft-frame{
+  position:relative;
+  width:100%;
+  background:var(--surface);
+  padding:9px;
+  border:6px solid var(--frame-c,#CFC4B2);
+  border-radius:3px;
+  box-shadow:
+    inset 0 0 0 1px rgba(74,69,61,.08),
+    0 14px 28px -18px rgba(58,50,40,.28);
+}
+.soft-frame.arch{
+  border-radius:999px 999px 4px 4px;
+}
+.soft-frame .art-fill{
+  aspect-ratio:3/4;
+  border-radius:1px;
+  background:#ECE7DE;
+}
+.soft-frame.arch .art-fill{border-radius:999px 999px 2px 2px}
+.soft-frame.wide .art-fill{aspect-ratio:4/5}
+
+/* Tiny frame label card like a museum plaque */
+.frame-cap{
+  margin-top:10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+}
+.frame-cap b{
+  font:400 22px/1.2 var(--sign);
+  color:#161616;
+  font-weight:400;
+}
+.frame-cap span{
+  font:400 9.5px/1 var(--sans);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* Thin studio wainscoting & wooden floor band */
+.studio-floor{
+  position:relative;
+  margin:0 calc(clamp(28px,5vw,68px) * -1);
+  height:92px;
+  min-height:76px;
+  background:
+    linear-gradient(180deg,rgba(255,253,249,.65) 0 10px,#DDD1C0 10px 12px,#CEBEA8 12px 100%);
+  border-top:1px solid rgba(90,78,64,.16);
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  pointer-events:none;
+}
+.studio-floor::after{
+  content:"";
+  position:absolute;
+  inset:12px 0 0 0;
+  background:repeating-linear-gradient(90deg,transparent 0 74px,rgba(90,78,64,.07) 74px 75px);
+}
+
+/* Corner 01: Salon Gallery Wall */
+.gallery-stage{
+  flex:1;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:3;
+  min-height:0;
+}
+.salon-row{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(20px,3.8vw,56px);
+  width:100%;
+  margin-bottom:-6px;
+}
+.salon-row .f-left{width:clamp(155px,18vw,225px);transform:translateY(-8px)}
+.salon-row .f-center{width:clamp(185px,21vw,265px)}
+.salon-row .f-right{width:clamp(155px,18vw,225px);transform:translateY(10px)}
+.credenza-svg{
+  width:min(82%,640px);
+  height:auto;
+  margin-top:8px;
+  position:relative;
+  z-index:2;
+}
+
+/* Corner 02: Rainy Window Nook */
+.window-stage{
+  flex:1;
+  display:grid;
+  grid-template-columns:1.05fr 1.05fr .82fr;
+  align-items:center;
+  gap:clamp(20px,3vw,42px);
+  z-index:3;
+  min-height:0;
+}
+.curtain-bar{
+  position:absolute;
+  top:90px;
+  left:5%;
+  width:62%;
+  height:2px;
+  background:rgba(126,101,75,.38);
+  pointer-events:none;
+}
+.curtain-drape{
+  position:absolute;
+  top:92px;
+  bottom:92px;
+  width:42px;
+  background:linear-gradient(90deg,rgba(247,241,232,.92),rgba(232,223,210,.78) 55%,rgba(247,241,232,.9));
+  border-right:1px solid rgba(110,96,76,.12);
+  pointer-events:none;
+  z-index:2;
+}
+.curtain-drape.l{left:5%}
+.curtain-drape.r{left:63%;border-right:0;border-left:1px solid rgba(110,96,76,.12)}
+.tea-sconce{
+  width:48px;
+  height:48px;
+  margin:0 auto 12px;
+  opacity:.82;
+}
+
+/* Corner 03: Drafting Desk & Easel */
+.desk-stage{
+  flex:1;
+  display:grid;
+  grid-template-columns:1fr 1.1fr;
+  align-items:center;
+  gap:clamp(24px,4vw,58px);
+  z-index:3;
+  min-height:0;
+}
+.easel-wrap{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.easel-legs{
+  position:absolute;
+  bottom:-52px;
+  width:210px;
+  height:70px;
+  pointer-events:none;
+  z-index:1;
+}
+.desk-col{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:22px;
+}
+.pin-strip{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  width:100%;
+  max-width:410px;
+}
+.pin-card{
+  background:var(--surface);
+  padding:6px 6px 10px;
+  border:1px solid var(--line);
+  box-shadow:0 8px 18px -14px rgba(58,50,40,.28);
+  transition:transform .28s;
+  position:relative;
+}
+.pin-card::before{
+  content:"";
+  position:absolute;
+  top:-7px;
+  left:50%;
+  transform:translateX(-50%);
+  width:24px;
+  height:11px;
+  background:rgba(218,200,168,.65);
+}
+.pin-card:nth-child(1){transform:rotate(-2deg)}
+.pin-card:nth-child(2){transform:rotate(1.4deg)}
+.pin-card:nth-child(3){transform:rotate(-1deg)}
+.pin-card:hover{transform:rotate(0) translateY(-4px)}
+.pin-card img{aspect-ratio:3/4;width:100%;object-fit:cover}
+.pin-card span{
+  display:block;
+  margin-top:6px;
+  font:400 15px/1.1 var(--sign);
+  color:#161616;
+  text-align:center;
+}
+
+/* Wax-sealed envelope postcard trigger */
+.envelope-btn{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  padding:18px 24px;
+  background:var(--surface);
+  border:1px solid rgba(90,78,64,.18);
+  border-radius:6px;
+  box-shadow:0 12px 26px -18px rgba(58,50,40,.28);
+  max-width:410px;
+  width:100%;
+  text-align:left;
+  transition:transform .3s,border-color .25s;
+}
+.envelope-btn:hover{transform:translateY(-3px);border-color:rgba(152,82,76,.45)}
+.envelope-txt b{
+  display:block;
+  font:400 24px/1.1 var(--sign);
+  color:#161616;
+  font-weight:400;
+}
+.envelope-txt span{
+  display:block;
+  margin-top:4px;
+  font:300 12px/1.5 var(--sans);
+  color:var(--muted);
+}
+
+/* Corner 04: Quiet Balcony */
+.balcony-stage{
+  flex:1;
+  display:grid;
+  grid-template-columns:1fr 1fr .56fr;
+  align-items:center;
+  gap:clamp(22px,3.6vw,52px);
+  z-index:3;
+  min-height:0;
+}
+.balcony-arch-bg{
+  background:rgba(116,134,148,.18);
+  padding:14px 14px 20px;
+  border-radius:999px 999px 4px 4px;
+  border:1px solid rgba(90,104,116,.18);
+}
+.corridor-door{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:22px 14px;
+  border-radius:999px 999px 3px 3px;
+  background:rgba(255,253,249,.62);
+  border:1px solid rgba(74,69,61,.18);
+  height:min(340px,54vh);
+  text-align:center;
+  transition:background .3s,border-color .3s,transform .35s;
+}
+.corridor-door:hover{
+  background:#FFFDF9;
+  border-color:rgba(74,69,61,.38);
+  transform:translateY(-4px);
+}
+.corridor-door b{
+  font:400 26px/1.2 var(--sign);
+  color:#161616;
+  font-weight:400;
+  margin:14px 0 8px;
+}
+.corridor-door span{
+  font:400 10px/1.4 var(--sans);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+
+/* Bottom Floorplan Navigation Rail */
+.floorplan-bar{
+  height:56px;
+  background:rgba(250,247,242,.95);
+  border-top:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(6px,2vw,24px);
+  padding:0 16px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.floorplan-bar::-webkit-scrollbar{display:none}
+.fp-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 10px;
+  font:400 10.5px/1 var(--sans);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  border-bottom:2px solid transparent;
+  white-space:nowrap;
+  transition:color .2s,border-color .2s;
+}
+.fp-btn:hover{color:var(--ink)}
+.fp-btn.active{color:#161616;border-color:var(--awning);font-weight:500}
+.fp-sep{width:1px;height:14px;background:var(--line);flex:none}
+
+/* =========================================================
+   DIALOGS: Artwork Inspection & Postcard Studio
+   ========================================================= */
+dialog{
+  border:1px solid rgba(74,69,61,.16);
+  border-radius:10px;
+  background:#F8F4EC;
+  color:var(--ink);
+  padding:clamp(18px,3vw,28px);
+  max-height:94vh;
+  overflow:auto;
+  box-shadow:0 28px 70px -28px rgba(42,36,28,.35);
+}
+dialog::backdrop{background:rgba(36,33,28,.5);backdrop-filter:blur(4px)}
+
+.dlg-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:14px;
+  margin-bottom:20px;
+  border-bottom:1px solid var(--line);
+}
+.dlg-eyebrow{
+  font:500 10px/1 var(--sans);
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:0;
+}
+
+#near{width:min(94vw,880px)}
+.near-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  gap:28px;
+  align-items:center;
+}
+.near-mat{
+  background:var(--surface);
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:4px;
+}
+.near-stage{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  max-height:64vh;
+  overflow:hidden;
+  background:#EEEAE2;
+}
+.near-stage img,.near-stage video{
+  max-height:64vh;
+  width:auto;
+  max-width:100%;
+  object-fit:contain;
+}
+.near-stage .sk{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  opacity:0;
+  background:#EEEAE2;
+  transition:opacity .4s ease;
+}
+.near-mat.show-sketch .sk{opacity:1}
+.near-toggle{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+}
+.near-title{
+  font:400 clamp(30px,3.6vw,44px)/1.18 var(--sign);
+  color:#161616;
+  margin:0 0 12px;
+}
+.near-story{
+  font:300 14.5px/1.9 var(--sans);
+  color:var(--muted);
+  margin:0 0 24px;
+}
+.near-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:24px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+}
+
+/* Postcard Studio */
+#post{width:min(94vw,760px)}
+#card{
+  display:block;
+  width:100%;
+  aspect-ratio:3/2;
+  border-radius:4px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  cursor:crosshair;
+  touch-action:none;
+}
+#picks{
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding:12px 0 8px;
+}
+#picks button{
+  flex:none;
+  width:46px;
+  height:60px;
+  border-radius:3px;
+  background-size:cover;
+  background-position:center;
+  border:1px solid rgba(74,69,61,.18);
+  opacity:.6;
+  transition:opacity .2s,border-color .2s;
+}
+#picks button:hover,#picks button.selected{opacity:1;border:2px solid #161616}
+.post-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:12px;
+}
+.swatches{display:flex;align-items:center;gap:8px}
+.sw{
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  border:2px solid var(--surface);
+  box-shadow:0 0 0 1px rgba(74,69,61,.28);
+}
+.sw.active{box-shadow:0 0 0 2px #161616}
+.post-fields{
+  display:grid;
+  grid-template-columns:1fr 220px;
+  gap:16px;
+  margin-top:6px;
+}
+#msg,#from{
+  width:100%;
+  font:300 14.5px var(--sans);
+  color:#161616;
+  border:0;
+  border-bottom:1px solid rgba(74,69,61,.26);
+  background:transparent;
+  padding:10px 0;
+}
+#msg:focus,#from:focus{outline:none;border-color:#161616}
+#out{margin-top:12px;font:300 12px var(--sans);color:var(--muted);text-align:center}
+#out img{margin:10px auto 0;max-width:100%;border:1px solid var(--line);border-radius:3px}
+
+/* Curved Gallery (softened, optional corridor) */
+#gal{
+  position:fixed;
+  inset:0;
+  z-index:60;
+  overflow:hidden;
+  background:#F6F1E8;
+  color:var(--muted);
+  touch-action:none;
+}
+#gal[hidden]{display:none}
+#room{display:block;width:100%;height:100%;cursor:grab}
+#gal>*:not(canvas){position:absolute}
+.gal-brand{
+  left:24px;
+  top:calc(18px + env(safe-area-inset-top,0px));
+  font:400 28px/1 var(--sign);
+  color:#161616;
+}
+.gal-round{
+  width:42px;
+  height:42px;
+  left:24px;
+  border-radius:50%;
+  background:rgba(255,253,249,.92);
+  border:1px solid rgba(74,69,61,.18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+#now{
+  left:24px;
+  right:24px;
+  bottom:calc(20px + env(safe-area-inset-bottom,0px));
+  pointer-events:none;
+}
+#now p{
+  margin:0;
+  font:500 10.5px var(--sans);
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+#now h2{
+  font:400 clamp(32px,5vw,64px)/1.2 var(--sign);
+  color:#161616;
+  margin:2px 0 10px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media(max-width:900px){
+  .brand-tag{display:none}
+  .neighbor{display:none}
+  .lamp-btn{left:calc(50% - 196px);height:168px}
+  .studio-bldg{flex:0 0 min(92vw,420px);height:min(66vh,490px)}
+  .dormer{top:-66px;width:82px;height:54px}
+  .studio-track{scroll-snap-type:x mandatory}
+  .corner{
+    flex:0 0 100vw;
+    scroll-snap-align:start;
+    padding:20px 18px 0;
+    overflow-y:auto;
+  }
+  .corner-hint{display:none}
+  .salon-row{gap:12px}
+  .salon-row .f-left,.salon-row .f-right{width:31%;transform:none}
+  .salon-row .f-center{width:36%}
+  .window-stage{grid-template-columns:1fr 1fr;gap:14px}
+  .window-stage .tea-companion{grid-column:1 / -1;max-width:200px;margin:0 auto}
+  .curtain-bar,.curtain-drape{display:none}
+  .desk-stage{grid-template-columns:1fr;gap:18px;padding-bottom:14px}
+  .easel-legs{display:none}
+  .balcony-stage{grid-template-columns:1fr 1fr;gap:14px}
+  .corridor-door{grid-column:1 / -1;height:auto;border-radius:10px;padding:14px;flex-direction:row;gap:12px}
+  .corridor-door b{margin:0;font-size:22px}
+  .near-grid{grid-template-columns:1fr;gap:18px}
+}
+@media(max-width:560px){
+  .post-fields{grid-template-columns:1fr;gap:4px}
+}
+@media(max-width:520px){
+  .lamp-btn{display:none}
+  .street-intro h1{font-size:34px}
+  .street-intro p{font-size:11.5px}
+  .sidewalk-note{display:none}
+  .pill{padding:6px 10px;font-size:9.5px}
+  .salon-row{flex-wrap:wrap}
+  .salon-row .f-left,.salon-row .f-center,.salon-row .f-right{width:46%}
+}
+@media(prefers-reduced-motion:reduce){
+  .studio-track{scroll-behavior:auto}
+  .flake{display:none}
+}
+#btn-sketch{display:none!important}
+#front{position:fixed;inset:0;z-index:100;overflow:auto;display:flex;flex-direction:column;justify-content:safe center;background:#fdf8e8;color:#0A3323}
+#front[hidden]{display:none}#front .intro{text-align:center;padding:20px 12px 0}
+#front .sign{display:flex;justify-content:center;align-items:center;gap:clamp(4px,3vw,32px)}
+#front h1{margin:0;font:400 clamp(56px,11vw,128px)/1 'La Belle Aurore',cursive;transform:rotate(-4deg);text-align:left;animation:write 2.4s ease-out both}
+#front h1 span{display:block;white-space:nowrap}#front h1 span+span{margin-left:.6em;color:#a9584f}
+#front .sign img{width:clamp(120px,22vw,250px);mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(#000 68%,transparent 98%);mask-image:linear-gradient(#000 68%,transparent 98%)}
+#front .btn{border:1.5px solid;border-radius:40px;padding:8px 22px}
+#front .pan{overflow-x:auto;flex:none}#front .scene{position:relative;width:max(100%,900px);aspect-ratio:16/9;transform-origin:44% 82%;transition:transform 1.3s ease-in,opacity 1.3s ease-in}
+#front .street{display:block;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
+#front .door{position:absolute;left:37.5%;top:44%;width:14%;height:45%}
+#front.go .scene{transform:scale(4);opacity:0}
+@keyframes write{from{clip-path:inset(-20% 100% -20% -5%)}to{clip-path:inset(-20% -10% -20% -5%)}}
+@media(prefers-reduced-motion:reduce){#front *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="front">
+ <div class="petals" aria-hidden="true"><i style="left:2%;width:16px;height:16px;background:#D3968C;--x:60px;animation-duration:13s;animation-delay:-2s"></i><i style="left:7%;width:11px;height:11px;background:#E8B9B1;--x:90px;animation-duration:17s;animation-delay:-11s"></i><i style="left:12%;width:14px;height:14px;background:#C97B78;--x:45px;animation-duration:15s;animation-delay:-7s"></i><i style="left:4%;width:12px;height:12px;background:#E8B9B1;--x:110px;animation-duration:19s;animation-delay:-15s"></i><i style="left:10%;width:9px;height:9px;background:#D3968C;--x:70px;animation-duration:14s;animation-delay:-4s"></i><i style="left:96%;width:15px;height:15px;background:#D3968C;--x:-60px;animation-duration:14s;animation-delay:-9s"></i><i style="left:90%;width:11px;height:11px;background:#E8B9B1;--x:-95px;animation-duration:18s;animation-delay:-3s"></i><i style="left:86%;width:13px;height:13px;background:#C97B78;--x:-50px;animation-duration:16s;animation-delay:-13s"></i><i style="left:93%;width:12px;height:12px;background:#E8B9B1;--x:-110px;animation-duration:20s;animation-delay:-6s"></i><i style="left:88%;width:9px;height:9px;background:#D3968C;--x:-70px;animation-duration:13s;animation-delay:-1s"></i></div>
+ <div class="intro"><h1>Portfolio</h1><img class="girl" src="walker.png" alt="Hadjer carrying a stack of books"><button class="btn" data-enter id="knock">Knock on the pink house<svg viewBox="0 0 60 46" aria-hidden="true"><path d="M30 3C18 14 44 22 30 40M21 32l9 9 8-10"/></svg></button></div>
+ <div class="pan"><div class="scene">
+  <img class="street" src="street_poster.jpeg" alt="The street with the pink house">
+  <button class="door" data-enter aria-label="Enter Hadjer’s house"></button>
+ </div></div>
+</div>
+
+<!-- Minimal Crisp Top Bar -->
+<header class="topbar">
+  <button type="button" class="brand" id="go-home" aria-label="Go to the street view">
+    <span class="brand-sign">Hadjer Bessai</span>
+    <span class="brand-tag">Atelier &amp; Illustration</span>
+  </button>
+  <div class="top-controls">
+    <button type="button" class="pill" id="btn-light" aria-pressed="false" title="Switch street light">Evening</button>
+    <button type="button" class="pill" id="btn-sketch" aria-pressed="false" title="Flip all art to sketches">Sketches</button>
+    <button type="button" class="pill active" id="btn-mode">Enter Studio</button>
+  </div>
+</header>
+
+<!-- =========================================================
+     VIEW 1: THE STREET / STUDIO EXTERIOR
+     ========================================================= -->
+<section id="street" class="view" aria-label="Illustrated street with Hadjer Bessai's art studio">
+  <div class="clouds" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="street-snow" id="street-snow" aria-hidden="true"></div>
+
+  <div class="street-intro">
+    <h1>Come on in</h1>
+    <p>Every glowing window holds a drawing. Open the door to explore every corner.</p>
+  </div>
+
+  <!-- Interactive Streetlamp -->
+  <button type="button" class="lamp-btn" id="lamp-toggle" aria-label="Toggle morning or evening light">
+    <span class="lamp-halo" aria-hidden="true"></span>
+    <svg width="36" height="196" viewBox="0 0 36 196" fill="none" aria-hidden="true">
+      <path d="M18 32V194" stroke="#3E3C39" stroke-width="2.6"/>
+      <path d="M11 194H25M13 182H23M15 36H21" stroke="#3E3C39" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M9 12H27L24 32H12L9 12Z" fill="#FFF3CF" fill-opacity=".82" stroke="#3E3C39" stroke-width="1.6"/>
+      <path d="M18 2L7 12H29L18 2Z" fill="#3E3C39"/>
+    </svg>
+  </button>
+
+  <div class="street-stage">
+    <!-- Left Neighbor Building (Tea for two lives here) -->
+    <aside class="neighbor left" aria-label="Neighboring building">
+      <div class="n-win-grid">
+        <div class="n-shutter-win"></div>
+        <div class="n-shutter-win"></div>
+      </div>
+      <button type="button" class="n-art-win" data-art="2" aria-label="Peek at Tea for two">
+        <div class="art-fill">
+          <video autoplay muted loop playsinline poster="tea.jpg" src="tea.mp4"></video>
+          
+        </div>
+        <span class="win-tip">Tea for two</span>
+      </button>
+    </aside>
+
+    <!-- Center Hero: Sage-Green Art Studio Townhouse -->
+    <div class="studio-bldg">
+      <div class="cornice" aria-hidden="true"></div>
+
+      <!-- Attic Dormer Window (Loose pages loop) -->
+      <div class="dormer">
+        <div class="dormer-roof" aria-hidden="true"></div>
+        <button type="button" class="dormer-win" data-art="6" aria-label="Peek at Loose pages">
+          <div class="art-fill">
+            <video autoplay muted loop playsinline poster="studio.jpg" src="studio.mp4"></video>
+            
+          </div>
+          <span class="win-tip">Loose pages</span>
+        </button>
+      </div>
+
+      <!-- Second Floor: 3 Arched Windows -->
+      <div class="upper-floor">
+        <button type="button" class="facade-win" data-art="5" aria-label="Peek at The quiet chapter">
+          <div class="art-fill">
+            <img src="read.jpg" alt="The quiet chapter">
+            
+          </div>
+          <span class="mullion" aria-hidden="true"></span>
+          <span class="win-tip">Quiet chapter</span>
+        </button>
+
+        <button type="button" class="facade-win" style="aspect-ratio:3/4.2" data-art="8" aria-label="Peek at Stillness in motion">
+          <div class="art-fill">
+            <video autoplay muted loop playsinline poster="swans.jpg" src="swans.mp4"></video>
+            
+          </div>
+          <span class="mullion" aria-hidden="true"></span>
+          <span class="win-tip">Stillness</span>
+        </button>
+
+        <button type="button" class="facade-win" data-art="7" aria-label="Peek at Let it snow">
+          <div class="art-fill">
+            <video autoplay muted loop playsinline poster="snow.jpg" src="snow.mp4"></video>
+            
+          </div>
+          <span class="mullion" aria-hidden="true"></span>
+          <span class="win-tip">Let it snow</span>
+        </button>
+      </div>
+
+      <div class="floor-belt" aria-hidden="true"></div>
+
+      <!-- Scalloped Burgundy Awning -->
+      <div class="awning-wrap">
+        <div class="awning-body">
+          <span class="awning-sign">Hadjer Bessai</span>
+        </div>
+        <svg class="awning-scallop" viewBox="0 0 480 14" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 H480 V4 Q465 14 450 4 Q435 14 420 4 Q405 14 390 4 Q375 14 360 4 Q345 14 330 4 Q315 14 300 4 Q285 14 270 4 Q255 14 240 4 Q225 14 210 4 Q195 14 180 4 Q165 14 150 4 Q135 14 120 4 Q105 14 90 4 Q75 14 60 4 Q45 14 30 4 Q15 14 0 4 Z" fill="#98524C"/>
+        </svg>
+      </div>
+
+      <!-- Ground Floor: Café Window | OPEN Double Doors | Bookshop Window + Letterbox -->
+      <div class="ground-floor">
+        <button type="button" class="shop-bay" data-art="1" aria-label="Peek at Le Coin Doux">
+          <div class="art-fill">
+            <video autoplay muted loop playsinline poster="cafe.jpg" src="cafe.mp4"></video>
+            
+          </div>
+          <span class="win-tip">Le Coin Doux</span>
+        </button>
+
+        <!-- Center Open Studio Doorway -->
+        <button type="button" class="doorway" id="open-door" aria-label="Step inside Hadjer's art studio">
+          <span class="door-interior">
+            <span class="door-mini-frame">
+              <img src="girl_hd.jpg" alt="" style="width:100%;height:100%;object-fit:cover">
+            </span>
+            <span class="door-cta">Step inside</span>
+          </span>
+          <span class="door-leaf l" aria-hidden="true"></span>
+          <span class="door-leaf r" aria-hidden="true"></span>
+        </button>
+
+        <div class="right-bay">
+          <button type="button" class="mini-display" data-art="4" aria-label="Peek at Hadjer's Books">
+            <div class="art-fill">
+              <img src="books.jpg" alt="Hadjer's Books">
+              
+            </div>
+            <span class="win-tip">Books</span>
+          </button>
+          <button type="button" class="letterbox" id="street-post" aria-label="Open postcard letterbox">
+            &#9993; Post
+          </button>
+        </div>
+      </div>
+
+      <!-- Delicate potted trees flanking building -->
+      <svg class="pot-tree l" viewBox="0 0 30 54" fill="none" aria-hidden="true">
+        <ellipse cx="15" cy="20" rx="11" ry="18" fill="#506253"/>
+        <ellipse cx="13" cy="18" rx="6" ry="13" fill="#637666"/>
+        <path d="M9 39H21L19 53H11L9 39Z" fill="#B27A62" stroke="#6E4A3A" stroke-width=".7"/>
+      </svg>
+      <svg class="pot-tree r" viewBox="0 0 30 54" fill="none" aria-hidden="true">
+        <ellipse cx="15" cy="20" rx="11" ry="18" fill="#506253"/>
+        <ellipse cx="17" cy="18" rx="6" ry="13" fill="#637666"/>
+        <path d="M9 39H21L19 53H11L9 39Z" fill="#B27A62" stroke="#6E4A3A" stroke-width=".7"/>
+      </svg>
+    </div>
+
+    <!-- Right Neighbor Building (Tea lovers lives here) -->
+    <aside class="neighbor right" aria-label="Neighboring building">
+      <div class="n-win-grid">
+        <div class="n-shutter-win"></div>
+        <div class="n-shutter-win"></div>
+      </div>
+      <button type="button" class="n-art-win" data-art="3" aria-label="Peek at Tea lovers">
+        <div class="art-fill">
+          <img src="lovers.jpg" alt="Tea lovers">
+          
+        </div>
+        <span class="win-tip">Tea lovers</span>
+      </button>
+    </aside>
+  </div>
+
+  <!-- Quiet Stone Sidewalk -->
+  <div class="sidewalk">
+    <button type="button" class="sidewalk-cta" id="enter-cta">Enter the studio &rarr;</button>
+    <span class="sidewalk-note">or click any glowing window</span>
+  </div>
+</section>
+
+<!-- =========================================================
+     VIEW 2: INSIDE THE ART STUDIO (4 CORNERS PANORAMA)
+     ========================================================= -->
+<section id="studio" class="view hidden" aria-label="Inside Hadjer Bessai's art studio">
+  <div class="studio-track" id="studio-track">
+
+    <!-- CORNER 01: THE GALLERY WALL -->
+    <article class="corner c-gallery" data-corner="0">
+      <div class="corner-head">
+        <div>
+          <p class="corner-num">Corner 01 &middot; Entrance Wall</p>
+          <h2 class="corner-title">The gallery wall</h2>
+        </div>
+        <p class="corner-hint">Scroll or drag sideways &rarr;<br>Click any frame to read its story</p>
+      </div>
+
+      <div class="gallery-stage">
+        <div class="salon-row">
+          <button type="button" class="frame-unit f-left" data-art="0" aria-label="Inspect The book carrier">
+            <div class="soft-frame" style="--frame-c:#C9A396">
+              <div class="art-fill">
+                <img src="girl_hd.jpg" alt="The book carrier">
+                
+              </div>
+            </div>
+            <div class="frame-cap"><b>The book carrier</b><span>Study &middot; Books</span></div>
+          </button>
+
+          <button type="button" class="frame-unit f-center" data-art="4" aria-label="Inspect Hadjer's Books">
+            <div class="soft-frame arch" style="--frame-c:#D4BD94">
+              <div class="art-fill">
+                <img src="books.jpg" alt="Hadjer's Books">
+                
+              </div>
+            </div>
+            <div class="frame-cap"><b>Hadjer’s Books</b><span>Facade &middot; Still</span></div>
+          </button>
+
+          <button type="button" class="frame-unit f-right" data-art="5" aria-label="Inspect The quiet chapter">
+            <div class="soft-frame" style="--frame-c:#98A795">
+              <div class="art-fill">
+                <img src="read.jpg" alt="The quiet chapter">
+                
+              </div>
+            </div>
+            <div class="frame-cap"><b>The quiet chapter</b><span>Interior &middot; Still</span></div>
+          </button>
+        </div>
+
+        <!-- Delicate Illustrated Console Credenza -->
+        <svg class="credenza-svg" viewBox="0 0 640 120" fill="none" aria-hidden="true">
+          <!-- Vase & Flowers -->
+          <path d="M96 48C94 42 98 34 108 34C118 34 122 42 120 48L116 66H100L96 48Z" fill="#DFC3B5" stroke="#8C7257" stroke-width="1"/>
+          <path d="M108 34V16M102 35L94 20M114 35L122 21" stroke="#6E8071" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="108" cy="14" r="5" fill="#D49A9A"/>
+          <circle cx="93" cy="19" r="4" fill="#E3B3A8"/>
+          <circle cx="123" cy="20" r="4.5" fill="#D8A78E"/>
+          <!-- Brass Table Lamp -->
+          <path d="M312 66H328M320 66V38" stroke="#8C7257" stroke-width="1.6"/>
+          <path d="M294 38C294 26 346 26 346 38H294Z" fill="#C9A86A" stroke="#8C7257" stroke-width="1"/>
+          <!-- Stacked Books -->
+          <rect x="448" y="54" width="66" height="12" rx="1" fill="#8C9C89" stroke="#637060" stroke-width=".8"/>
+          <rect x="454" y="44" width="54" height="10" rx="1" fill="#C99985" stroke="#8F6757" stroke-width=".8"/>
+          <!-- Small Glass Bottles -->
+          <rect x="536" y="42" width="12" height="24" rx="2" fill="#B6C6B8" stroke="#6A7C6D" stroke-width=".8"/>
+          <rect x="556" y="48" width="10" height="18" rx="2" fill="#D6C2A8" stroke="#8C7257" stroke-width=".8"/>
+          <!-- Thin Wooden Console Table -->
+          <rect x="44" y="66" width="552" height="8" rx="2" fill="#C9B193" stroke="#8C7257" stroke-width="1"/>
+          <path d="M62 74V116M578 74V116M62 98H578M212 74V116M428 74V116" stroke="#8C7257" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="studio-floor" aria-hidden="true"></div>
+    </article>
+
+    <!-- CORNER 02: THE RAINY WINDOW NOOK -->
+    <article class="corner c-window" data-corner="1">
+      <div class="corner-head">
+        <div>
+          <p class="corner-num">Corner 02 &middot; Rain &amp; Tea</p>
+          <h2 class="corner-title">The rainy window nook</h2>
+        </div>
+        <p class="corner-hint">Looping evening café scenes<br>behind soft sheer curtains</p>
+      </div>
+
+      <div class="curtain-bar" aria-hidden="true"></div>
+      <div class="curtain-drape l" aria-hidden="true"></div>
+      <div class="curtain-drape r" aria-hidden="true"></div>
+
+      <div class="window-stage">
+        <button type="button" class="frame-unit" data-art="1" aria-label="Inspect Le Coin Doux">
+          <div class="soft-frame arch" style="--frame-c:#D8C9B5">
+            <div class="art-fill">
+              <video autoplay muted loop playsinline poster="cafe.jpg" src="cafe.mp4"></video>
+              
+            </div>
+          </div>
+          <div class="frame-cap"><b>Le Coin Doux</b><span>2D Loop &middot; Café</span></div>
+        </button>
+
+        <button type="button" class="frame-unit" data-art="2" aria-label="Inspect Tea for two">
+          <div class="soft-frame arch" style="--frame-c:#98A7A1">
+            <div class="art-fill">
+              <video autoplay muted loop playsinline poster="tea.jpg" src="tea.mp4"></video>
+              
+            </div>
+          </div>
+          <div class="frame-cap"><b>Tea for two</b><span>2D Loop &middot; Rain</span></div>
+        </button>
+
+        <div class="tea-companion" style="text-align:center">
+          <svg class="tea-sconce" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <path d="M12 24H36L31 38H17L12 24Z" fill="#FFFDF9" stroke="#A7896A" stroke-width="1.2"/>
+            <path d="M34 27C41 27 41 35 33 35" stroke="#A7896A" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M18 18C16 14 20 12 18 8M25 18C23 14 27 12 25 8M31 19C30 15 33 13 31 10" stroke="#9D968B" stroke-width="1" stroke-linecap="round" opacity=".6"/>
+          </svg>
+          <button type="button" class="frame-unit" style="width:100%" data-art="3" aria-label="Inspect Tea lovers">
+            <div class="soft-frame" style="--frame-c:#C89E8E">
+              <div class="art-fill">
+                <img src="lovers.jpg" alt="Tea lovers">
+                
+              </div>
+            </div>
+            <div class="frame-cap"><b>Tea lovers</b><span>Still &middot; Counter</span></div>
+          </button>
+        </div>
+      </div>
+
+      <div class="studio-floor" aria-hidden="true"></div>
+    </article>
+
+    <!-- CORNER 03: THE DRAFTING DESK & EASEL -->
+    <article class="corner c-desk" data-corner="2">
+      <div class="corner-head">
+        <div>
+          <p class="corner-num">Corner 03 &middot; Worktable</p>
+          <h2 class="corner-title">The drafting desk &amp; easel</h2>
+        </div>
+        <p class="corner-hint">Where pencil sketches turn<br>into glowing frames &amp; postcards</p>
+      </div>
+
+      <div class="desk-stage">
+        <!-- Wooden Easel holding Loose Pages loop -->
+        <div class="easel-wrap">
+          <button type="button" class="frame-unit" style="width:clamp(220px,24vw,300px);z-index:2" data-art="6" aria-label="Inspect Loose pages">
+            <div class="soft-frame" style="--frame-c:#C8B394">
+              <div class="art-fill">
+                <video autoplay muted loop playsinline poster="studio.jpg" src="studio.mp4"></video>
+                
+              </div>
+            </div>
+            <div class="frame-cap"><b>Loose pages</b><span>2D Loop &middot; On the easel</span></div>
+          </button>
+          <svg class="easel-legs" viewBox="0 0 210 70" fill="none" aria-hidden="true">
+            <path d="M52 0L24 68M158 0L186 68M105 0V68" stroke="#A7896A" stroke-width="5" stroke-linecap="round"/>
+            <path d="M36 16H174" stroke="#8C7257" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Reference Board + Wax-Sealed Postcard Envelope -->
+        <div class="desk-col">
+          <div style="width:100%;max-width:410px">
+            <p class="corner-num" style="margin:0 0 12px">Pinned from the sketchbook</p>
+            <div class="pin-strip">
+              <button type="button" class="pin-card" data-art="1" aria-label="Sketch of Le Coin Doux">
+                <img src="cafe.jpg" alt="Le Coin Doux sketch">
+                <span>Café study</span>
+              </button>
+              <button type="button" class="pin-card" data-art="4" aria-label="Sketch of Hadjer's Books">
+                <img src="books.jpg" alt="Hadjer's Books sketch">
+                <span>Bookshop</span>
+              </button>
+              <button type="button" class="pin-card" data-art="8" aria-label="Sketch of Stillness in motion">
+                <img src="swans.jpg" alt="Swans sketch">
+                <span>Swans</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="envelope-btn" id="desk-post">
+            <!-- Sage envelope with rose wax seal -->
+            <svg width="78" height="58" viewBox="0 0 78 58" fill="none" aria-hidden="true" style="flex:none">
+              <rect x="2" y="4" width="74" height="50" rx="3" fill="#B6C0AE" stroke="#7E8977" stroke-width="1"/>
+              <path d="M3 5L39 33L75 5" stroke="#7E8977" stroke-width="1" fill="#C4CEBC"/>
+              <circle cx="39" cy="31" r="10" fill="#B76D6A" stroke="#8E4E4B" stroke-width=".8"/>
+              <text x="39" y="36" text-anchor="middle" fill="#FAF2EC" font-family="La Belle Aurore, cursive" font-size="14">H</text>
+            </svg>
+            <span class="envelope-txt">
+              <b>Write a postcard</b>
+              <span>Pick any drawing from the studio, write a quiet note, sign your name, doodle on the back, and keep it.</span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="studio-floor" aria-hidden="true"></div>
+    </article>
+
+    <!-- CORNER 04: THE QUIET BALCONY -->
+    <article class="corner c-balcony" data-corner="3">
+      <div class="corner-head">
+        <div>
+          <p class="corner-num">Corner 04 &middot; Slow Light</p>
+          <h2 class="corner-title">The quiet balcony corner</h2>
+        </div>
+        <p class="corner-hint">Soft winter air, still lilies,<br>and a door to the curved gallery</p>
+      </div>
+
+      <div class="balcony-stage">
+        <div class="balcony-arch-bg">
+          <button type="button" class="frame-unit" style="width:100%" data-art="7" aria-label="Inspect Let it snow">
+            <div class="soft-frame arch" style="--frame-c:#9BA8B4">
+              <div class="art-fill">
+                <video autoplay muted loop playsinline poster="snow.jpg" src="snow.mp4"></video>
+                
+              </div>
+            </div>
+            <div class="frame-cap"><b>Let it snow</b><span>2D Loop &middot; Winter</span></div>
+          </button>
+        </div>
+
+        <button type="button" class="frame-unit" data-art="8" aria-label="Inspect Stillness in motion">
+          <div class="soft-frame" style="--frame-c:#D9BFB9">
+            <div class="art-fill">
+              <video autoplay muted loop playsinline poster="swans.jpg" src="swans.mp4"></video>
+              
+            </div>
+          </div>
+          <div class="frame-cap"><b>Stillness in motion</b><span>2D Loop &middot; Lilies</span></div>
+        </button>
+
+        <button type="button" class="corridor-door" id="open-gal">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+            <path d="M3 19C8 10 18 10 23 19" stroke="#7A7367" stroke-width="1.2"/>
+            <rect x="9" y="5" width="8" height="10" stroke="#98524C" stroke-width="1.1"/>
+          </svg>
+          <b>Curved gallery</b>
+          <span>Walk all 09 &rarr;</span>
+        </button>
+      </div>
+
+      <div class="studio-floor" aria-hidden="true"></div>
+    </article>
+
+  </div>
+
+  <!-- Minimal Architectural Floorplan Navigation -->
+  <nav class="floorplan-bar" aria-label="Studio corners">
+    <button type="button" class="fp-btn" id="fp-street">&larr; Street</button>
+    <span class="fp-sep" aria-hidden="true"></span>
+    <button type="button" class="fp-btn active" data-goto="0">01 Gallery Wall</button>
+    <button type="button" class="fp-btn" data-goto="1">02 Window Nook</button>
+    <button type="button" class="fp-btn" data-goto="2">03 Drafting Desk</button>
+    <button type="button" class="fp-btn" data-goto="3">04 Balcony</button>
+    <span class="fp-sep" aria-hidden="true"></span>
+    <button type="button" class="fp-btn" id="fp-post">&#9993; Postcard</button>
+  </nav>
+</section>
+
+<!-- =========================================================
+     DIALOG: ARTWORK STORY & INSPECTION
+     ========================================================= -->
+<dialog id="near" aria-label="Artwork story">
+  <div class="dlg-top">
+    <p class="dlg-eyebrow" id="near-meta">Studio Collection</p>
+    <button type="button" class="pill" id="nx">Close &times;</button>
+  </div>
+  <div class="near-grid">
+    <div class="near-mat" id="near-mat">
+      <div class="near-stage" id="nm"></div>
+      <div class="near-toggle">
+        <span class="dlg-eyebrow" style="font-size:9px" id="near-kind">Illustration</span>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="pill active" id="near-final" style="padding:5px 11px;font-size:9.5px">Final</button>
+          <button type="button" class="pill" id="near-sketch" style="padding:5px 11px;font-size:9.5px">Sketch</button>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3 class="near-title" id="nt"></h3>
+      <p class="near-story" id="story"></p>
+      <button type="button" class="pill active" id="near-send">Send as postcard</button>
+      <div class="near-nav">
+        <button type="button" class="pill" id="near-prev">&larr; Prev</button>
+        <span class="dlg-eyebrow" id="near-num">01 / 09</span>
+        <button type="button" class="pill" id="near-next">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- =========================================================
+     DIALOG: POSTCARD STUDIO
+     ========================================================= -->
+<dialog id="post" aria-label="Postcard studio">
+  <div class="dlg-top">
+    <p class="dlg-eyebrow">The Studio Letterbox</p>
+    <button type="button" class="pill" id="close">Close &times;</button>
+  </div>
+  <canvas id="card" width="1500" height="1000" aria-label="Postcard canvas. Turn over to write or draw on the back."></canvas>
+  <div id="picks" aria-label="Select illustration"></div>
+  <div class="post-fields">
+    <input id="msg" maxlength="110" aria-label="Your message" placeholder="Write a few quiet words for the back…">
+    <input id="from" maxlength="44" aria-label="From (your name)" placeholder="From (your name)…">
+  </div>
+  <div class="post-row">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+      <button type="button" class="pill" id="flip">Turn it over</button>
+      <button type="button" class="pill" id="undo">Undo line</button>
+      <div class="swatches" aria-label="Ink color">
+        <button type="button" class="sw active" data-ink="#8d4a68" style="background:#8d4a68" aria-label="Plum ink"></button>
+        <button type="button" class="sw" data-ink="#98524C" style="background:#98524C" aria-label="Terracotta ink"></button>
+        <button type="button" class="sw" data-ink="#5A6E5D" style="background:#5A6E5D" aria-label="Sage ink"></button>
+        <button type="button" class="sw" data-ink="#1C1A17" style="background:#1C1A17" aria-label="Charcoal ink"></button>
+      </div>
+    </div>
+    <button type="button" class="pill active" id="save">Keep this postcard</button>
+  </div>
+  <div id="out"></div>
+</dialog>
+
+<!-- =========================================================
+     BONUS: SOFT CURVED EXHIBITION CORRIDOR
+     ========================================================= -->
+<div id="gal" hidden>
+  <canvas id="room" aria-label="A curved gallery of Hadjer's drawings"></canvas>
+  <span class="gal-brand">Hadjer Bessai</span>
+  <button type="button" class="gal-round" id="bk" style="top:40%" aria-label="Walk back">&larr;</button>
+  <button type="button" class="gal-round" id="fw" style="top:calc(40% + 52px)" aria-label="Walk forward">&rarr;</button>
+  <button type="button" class="pill" id="toStudio" style="position:absolute;right:24px;top:calc(18px + env(safe-area-inset-top,0px))">Back to studio &times;</button>
+  <div id="now">
+    <p>You are walking past</p>
+    <h2 id="name" aria-live="polite"></h2>
+    <button type="button" class="pill" id="tell" style="pointer-events:auto">Read its story</button>
+  </div>
+</div>
+
+<script>
+const STORY = {
+  girl: "She said she would only borrow one. Then there was the pink one with her name on it, and Little Women, which she has read before and will read again. Now her chin is up, her arms are complaining, and she is not putting a single book back.",
+  cafe: "The lamp outside has just come on and the stones are still wet. She holds the cup close, more for her hands than for the taste. Her books wait on the table. For once, nobody is waiting for her.",
+  tea: "It rained hard enough to fill every dip in the pavement. They came in to wait it out and ordered tea. The rain may have stopped a while ago. Neither of them has looked.",
+  lovers: "Two stools, one small counter, and a sign that says open. He leans back as if he has all afternoon. She is in the middle of telling him something, and by the look of it, he wants the ending.",
+  books: "A yellow building that leans a little, leaves spilling from the top, and books crowded into one dark doorway. Above it, the sign says Hadjer’s Books. Some places are drawn first and hoped for afterwards.",
+  read: "The tall window is open to the whole city, and she has turned her chair to her book instead. The shawl has slipped. The tea has probably gone cold. She will look up at the end of the chapter, or the one after.",
+  studio: "The page in front of her was behaving until a moment ago. She closed her eyes to find one word, and the others took their chance to leave. She isn’t chasing them yet. The good ones come back.",
+  snow: "She stopped in the middle of her walk, hands deep in her pockets. The red scarf is the loudest thing for miles. Let it snow, the drawing says three times, the way you do when you don’t want something to end.",
+  swans: "The lilies were busy being bright and dropping petals everywhere. The two swans didn’t notice. They bowed their heads towards each other and stayed like that, which is a whole conversation if you are a swan."
+};
+
+const W = [
+  ['girl',   'The book carrier',    'Gallery Wall'],
+  ['cafe',   'Le Coin Doux',        'Window Nook'],
+  ['tea',    'Tea for two',         'Window Nook'],
+  ['lovers', 'Tea lovers',          'Window Nook'],
+  ['books',  'Hadjer’s Books',      'Gallery Wall'],
+  ['read',   'The quiet chapter',   'Gallery Wall'],
+  ['studio', 'Loose pages',         'Drafting Desk'],
+  ['snow',   'Let it snow',         'Balcony Corner'],
+  ['swans',  'Stillness in motion', 'Balcony Corner']
+];
+
+const VIDEOS = new Set(['cafe','tea','studio','snow','swans']);
+const imgSrc = k => `${k === 'girl' ? 'girl_hd' : k}.jpg`;
+const daySrc = k => `${k}.jpg`;
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* Subtle dusk snowfall particles (only visible in Evening mode) */
+{
+  const box = $('street-snow');
+  for (let i = 0; i < 26; i++) {
+    const f = document.createElement('span');
+    f.className = 'flake';
+    const d = 9 + Math.random() * 10;
+    f.style.cssText = `left:${Math.random()*100}%;width:${2.5+Math.random()*3}px;height:${2.5+Math.random()*3}px;animation-duration:${d}s;animation-delay:${-Math.random()*d}s;opacity:${.35+Math.random()*.55}`;
+    box.append(f);
+  }
+}
+
+/* Global Mode Controls: Street <-> Studio, Day <-> Dusk, Finals <-> Sketches */
+let inside = false;
+function setInside(goIn) {
+  inside = goIn;
+  const st = $('street'), stu = $('studio');
+  if (goIn) {
+    st.classList.add('zooming');
+    setTimeout(() => {
+      st.classList.add('hidden');
+      st.classList.remove('zooming');
+      stu.classList.remove('hidden');
+      updateFloorplan();
+    }, 260);
+    $('btn-mode').textContent = '← Street';
+    $('btn-mode').classList.remove('active');
+  } else {
+    stu.classList.add('hidden');
+    st.classList.remove('hidden');
+    $('btn-mode').textContent = 'Enter Studio';
+    $('btn-mode').classList.add('active');
+  }
+}
+
+$('open-door').onclick = () => setInside(true);
+$('enter-cta').onclick = () => setInside(true);
+$('fp-street').onclick = () => setInside(false);
+$('go-home').onclick = () => setInside(false);
+$('btn-mode').onclick = () => setInside(!inside);
+
+function toggleDusk() {
+  const on = document.body.classList.toggle('dusk');
+  $('btn-light').textContent = on ? 'Morning' : 'Evening';
+  $('btn-light').setAttribute('aria-pressed', String(on));
+  $('btn-light').classList.toggle('active', on);
+}
+$('btn-light').onclick = toggleDusk;
+$('lamp-toggle').onclick = toggleDusk;
+
+$('btn-sketch').onclick = () => {
+  const on = document.body.classList.toggle('sketch-mode');
+  $('btn-sketch').textContent = on ? 'Finals' : 'Sketches';
+  $('btn-sketch').setAttribute('aria-pressed', String(on));
+  $('btn-sketch').classList.toggle('active', on);
+};
+
+/* Studio Panorama: Floorplan buttons, wheel-to-horizontal, smooth drag */
+const track = $('studio-track');
+const corners = [...track.querySelectorAll('.corner')];
+const fpBtns = [...document.querySelectorAll('[data-goto]')];
+
+function goCorner(i) {
+  const c = corners[i];
+  if (!c) return;
+  track.scrollTo({ left: c.offsetLeft, behavior: calm ? 'auto' : 'smooth' });
+}
+fpBtns.forEach(b => { b.onclick = () => goCorner(+b.dataset.goto); });
+
+function updateFloorplan() {
+  const center = track.scrollLeft + track.clientWidth * 0.42;
+  let active = 0;
+  corners.forEach((c, i) => {
+    if (center >= c.offsetLeft) active = i;
+  });
+  fpBtns.forEach((b, i) => b.classList.toggle('active', i === active));
+}
+track.addEventListener('scroll', updateFloorplan, { passive: true });
+
+/* Translate vertical mouse wheel into gentle studio walking */
+track.addEventListener('wheel', e => {
+  if (!inside || $('near').open || $('post').open || !$('gal').hidden) return;
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+    track.scrollLeft += e.deltaY * 1.1;
+  }
+}, { passive: true });
+
+/* Drag-to-walk inside studio (never blocks button clicks) */
+let pDown = false, startX = 0, startScroll = 0, dragged = false;
+track.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'mouse' || e.target.closest('button,a')) return;
+  pDown = true; dragged = false;
+  startX = e.clientX; startScroll = track.scrollLeft;
+  track.classList.add('dragging');
+});
+addEventListener('pointermove', e => {
+  if (!pDown) return;
+  const dx = e.clientX - startX;
+  if (Math.abs(dx) > 5) dragged = true;
+  track.scrollLeft = startScroll - dx;
+});
+addEventListener('pointerup', () => {
+  pDown = false;
+  track.classList.remove('dragging');
+});
+
+/* Keyboard navigation across studio corners */
+addEventListener('keydown', e => {
+  if (!inside || $('near').open || $('post').open || !$('gal').hidden) return;
+  const cur = fpBtns.findIndex(b => b.classList.contains('active'));
+  if (e.key === 'ArrowRight') goCorner(Math.min(corners.length - 1, cur + 1));
+  if (e.key === 'ArrowLeft') goCorner(Math.max(0, cur - 1));
+});
+
+/* Artwork Lightbox */
+let nearIdx = 0;
+function setNearSketch(on) {
+  $('near-mat').classList.toggle('show-sketch', on);
+  $('near-final').classList.toggle('active', !on);
+  $('near-sketch').classList.toggle('active', on);
+}
+function look(j) {
+  nearIdx = (j + W.length) % W.length;
+  const [k, t, room] = W[nearIdx];
+  const isVid = VIDEOS.has(k);
+  $('near-meta').textContent = `${room} · 0${nearIdx + 1} / 09`;
+  $('near-kind').textContent = isVid ? '2D Loop' : 'Illustration';
+  $('nt').textContent = t;
+  $('story').textContent = STORY[k];
+  $('near-num').textContent = `0${nearIdx + 1} / 09`;
+  $('nm').innerHTML = isVid
+    ? `<video src="${k}.mp4" poster="${imgSrc(k)}" autoplay muted loop playsinline></video>`
+    : `<img src="${imgSrc(k)}" alt="${t}">`;
+  setNearSketch(document.body.classList.contains('sketch-mode'));
+  if (!$('near').open) $('near').showModal();
+}
+document.querySelectorAll('[data-art]').forEach(el => {
+  el.onclick = () => { if (!dragged) look(+el.dataset.art); };
+});
+$('near-final').onclick = () => setNearSketch(false);
+$('near-sketch').onclick = () => setNearSketch(true);
+$('near-prev').onclick = () => look(nearIdx - 1);
+$('near-next').onclick = () => look(nearIdx + 1);
+$('nx').onclick = () => $('near').close();
+$('near-send').onclick = () => { $('near').close(); openPost(nearIdx); };
+$('near').onclose = () => { $('nm').innerHTML = ''; };
+$('near').onclick = e => { if (e.target === $('near')) $('near').close(); };
+
+/* Postcard Studio */
+const card = $('card'), ctx = card.getContext('2d');
+const loadImg = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = s; });
+let pIdx = 0, back = false, line = null, pic = null, inkColor = '#8d4a68';
+const strokes = [];
+
+W.forEach(([k, t], i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.style.backgroundImage = `url(${imgSrc(k)})`;
+  b.setAttribute('aria-label', t);
+  b.onclick = async () => {
+    pIdx = i; back = false; updatePicks();
+    pic = await loadImg(imgSrc(k)); paint();
+  };
+  $('picks').append(b);
+});
+function updatePicks() {
+  [...$('picks').children].forEach((b, i) => b.classList.toggle('selected', i === pIdx));
+}
+function paint(side = back) {
+  ctx.fillStyle = '#fffdf9';
+  ctx.fillRect(0, 0, 1500, 1000);
+  ctx.strokeStyle = 'rgba(74,69,61,.12)';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(20, 20, 1460, 960);
+
+  if (!side) {
+    if (!pic) return;
+    const s = Math.min(1360 / pic.width, 820 / pic.height);
+    const w = pic.width * s, h = pic.height * s;
+    ctx.drawImage(pic, 750 - w / 2, 54, w, h);
+    ctx.fillStyle = '#595652';
+    ctx.textAlign = 'center';
+    ctx.font = '400 26px "Montserrat",sans-serif';
+    ctx.fillText(W[pIdx][1].toUpperCase(), 750, 940);
+    return;
+  }
+
+  // Stamp outline
+  ctx.strokeStyle = 'rgba(152,82,76,.45)';
+  ctx.lineWidth = 2.5;
+  ctx.strokeRect(1306, 60, 124, 154);
+  ctx.fillStyle = '#98524C';
+  ctx.textAlign = 'center';
+  ctx.font = '500 15px "Montserrat",sans-serif';
+  ctx.fillText('ATELIER', 1368, 134);
+  ctx.font = '400 14px "Montserrat",sans-serif';
+  ctx.fillText('2026', 1368, 160);
+
+  // Message
+  const m = $('msg').value;
+  ctx.fillStyle = '#595652';
+  let size = 48;
+  do {
+    ctx.font = `300 ${size--}px "Montserrat",sans-serif`;
+  } while (size > 22 && ctx.measureText(m).width > 1200);
+  ctx.fillText(m, 750, 210);
+
+  // Personalized sender signature (blank if left empty)
+  const rawFrom = $('from').value.trim();
+  if (rawFrom) {
+    const sig = /^from\b/i.test(rawFrom) ? rawFrom : `from ${rawFrom}`;
+    ctx.fillStyle = '#161616';
+    let fSize = 54;
+    do {
+      ctx.font = `400 ${fSize--}px "La Belle Aurore",cursive`;
+    } while (fSize > 26 && ctx.measureText(sig).width > 1200);
+    ctx.fillText(sig, 750, 926);
+  }
+
+  ctx.lineWidth = 5;
+  ctx.lineCap = ctx.lineJoin = 'round';
+  strokes.forEach(s => {
+    ctx.strokeStyle = s.c;
+    ctx.beginPath();
+    s.pts.forEach((p, i) => i ? ctx.lineTo(...p) : ctx.moveTo(...p));
+    ctx.stroke();
+  });
+}
+const pos = e => {
+  const r = card.getBoundingClientRect();
+  return [(e.clientX - r.left) * 1500 / r.width, (e.clientY - r.top) * 1000 / r.height];
+};
+card.onpointerdown = e => {
+  if (!back) return;
+  card.setPointerCapture(e.pointerId);
+  line = { c: inkColor, pts: [pos(e)] };
+  strokes.push(line);
+  paint();
+};
+card.onpointermove = e => { if (line) { line.pts.push(pos(e)); paint(); } };
+card.onpointerup = card.onpointercancel = () => { line = null; };
+
+async function openPost(i = pIdx) {
+  pIdx = i; back = false; $('out').innerHTML = ''; $('flip').textContent = 'Turn it over';
+  updatePicks();
+  $('post').showModal();
+  if (document.fonts) { await document.fonts.load("40px 'Cormorant Garamond'").catch(() => {}); await document.fonts.ready; }
+  pic = await loadImg(imgSrc(W[pIdx][0]));
+  paint();
+}
+$('street-post').onclick = () => openPost(0);
+$('desk-post').onclick = () => openPost(6);
+$('fp-post').onclick = () => openPost(pIdx);
+$('close').onclick = () => $('post').close();
+$('post').onclick = e => { if (e.target === $('post')) $('post').close(); };
+$('flip').onclick = () => { back = !back; $('flip').textContent = back ? 'View front' : 'Turn it over'; paint(); };
+$('msg').oninput = () => { back = true; $('flip').textContent = 'View front'; paint(); };
+$('from').oninput = () => { back = true; $('flip').textContent = 'View front'; paint(); };
+$('undo').onclick = () => { strokes.pop(); paint(); };
+document.querySelectorAll('.sw').forEach(b => {
+  b.onclick = () => {
+    inkColor = b.dataset.ink;
+    document.querySelectorAll('.sw').forEach(x => x.classList.toggle('active', x === b));
+    back = true; $('flip').textContent = 'View front'; paint();
+  };
+});
+
+let dl = null;
+window.claude?.use?.('downloads').then(d => { dl = d; });
+$('save').onclick = async () => {
+  if (!pic) return;
+  const o = document.createElement('canvas');
+  o.width = 1500; o.height = 2040;
+  const g = o.getContext('2d');
+  g.fillStyle = '#F7F3EC'; g.fillRect(0, 0, o.width, o.height);
+  paint(false); g.drawImage(card, 0, 0);
+  paint(true);  g.drawImage(card, 0, 1040);
+  paint();
+  const blob = await new Promise(r => o.toBlob(r, 'image/png'));
+  if (dl) {
+    try { await dl.save({ filename: 'postcard.png', data: blob }); return; } catch {}
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'postcard.png'; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  const im = new Image(); im.src = o.toDataURL(); im.alt = 'Your postcard';
+  $('out').replaceChildren('Saved! On mobile, press and hold below:', im);
+};
+
+/* Bonus: Soft Curved Exhibition Corridor */
+{
+  const G = $('gal'), cv = $('room'), c = cv.getContext('2d');
+  const R = 1400, HW = 430, N = 27, STEP = Math.PI * 2 / N, SEG = Math.PI / 90;
+  const pics = W.map(([k]) => { const i = new Image(); i.src = imgSrc(k); return i; });
+  const tints = ['#C9A396','#D8C9B5','#98A7A1','#C89E8E','#D4BD94','#98A795','#C8B394','#9BA8B4','#D9BFB9'];
+  let hz = .39, at = 0, to = 0, shown = -1, drag = null, w = 0, h = 0, f = 0, hits = [];
+  const Y = .17, cy = Math.cos(Y), sy = Math.sin(Y), framed = [], label = [];
+
+  function P(r, rel, y) {
+    const x = -R + r * Math.cos(rel), z = r * Math.sin(rel);
+    const X = x * cy + z * sy, Z = -x * sy + z * cy;
+    return [w / 2 + f * X / Z, h * hz - f * (y - 200) / Z, Z];
+  }
+  function size() {
+    const q = Math.min(3, devicePixelRatio || 1);
+    w = innerWidth; h = innerHeight; hz = w < h ? .46 : .39;
+    cv.width = w * q; cv.height = h * q; c.setTransform(q, 0, 0, q, 0, 0); c.imageSmoothingQuality = 'high';
+    f = Math.max(w * .42, Math.min(h * .78, w * .9));
+  }
+  const quad = (p, fill) => {
+    c.beginPath(); p.forEach((v, i) => i ? c.lineTo(v[0], v[1]) : c.moveTo(v[0], v[1]));
+    c.fillStyle = fill; c.fill();
+  };
+  function wrap(img, r, a0, a1, y0, y1, flip) {
+    const s0 = P(r, a0, 200), s1 = P(r, a1, 200);
+    const n = Math.max(8, Math.min(160, Math.abs(s1[0] - s0[0]) / 2 | 0)), sw = img.width / n;
+    for (let i = 0; i < n; i++) {
+      const u = flip ? a1 - (a1 - a0) * i / n : a0 + (a1 - a0) * i / n;
+      const v = flip ? a1 - (a1 - a0) * (i + 1) / n : a0 + (a1 - a0) * (i + 1) / n;
+      const A = P(r, u, y1), B = P(r, v, y1), C = P(r, u, y0), D = P(r, v, y0);
+      if (A[2] < 90 || B[2] < 90) continue;
+      c.save();
+      c.transform((B[0] - A[0]) / sw, (B[1] - A[1]) / sw, 0, (C[1] - A[1] + D[1] - B[1]) / 2 / img.height, A[0], A[1]);
+      c.drawImage(img, i * sw, 0, sw, img.height, 0, 0, sw + 1.5, img.height);
+      c.restore();
+    }
+  }
+  function compose(j) {
+    const im = pics[j]; if (!im.naturalWidth) return;
+    const o = document.createElement('canvas'); o.width = 1000; o.height = 1360;
+    const x = o.getContext('2d');
+    x.scale(2, 2); x.imageSmoothingQuality = 'high';
+    x.fillStyle = tints[j]; x.fillRect(0, 0, 500, 680);
+    x.fillStyle = '#fffdf9'; x.fillRect(10, 10, 480, 660);
+    const s = Math.max(456 / im.width, 636 / im.height), sw = 456 / s, sh = 636 / s;
+    x.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, 22, 22, 456, 636);
+    framed[j] = o;
+    const l = document.createElement('canvas'); l.width = 520; l.height = 170;
+    const t = l.getContext('2d');
+    t.fillStyle = '#161616'; t.font = '400 44px "La Belle Aurore",cursive'; t.fillText('Hadjer Bessai', 6, 58);
+    t.fillStyle = '#595652'; t.font = 'italic 300 32px "Montserrat",sans-serif'; t.fillText(W[j][1], 6, 118);
+    label[j] = l;
+  }
+  function draw() {
+    c.fillStyle = '#F6F1E8'; c.fillRect(0, 0, w, h);
+    const g = c.createLinearGradient(0, h * hz, 0, h);
+    g.addColorStop(0, '#EBE3D5'); g.addColorStop(1, '#DFD3BF');
+    quad([[0, h * hz], [w, h * hz], [w, h], [0, h]], g);
+    const items = [];
+    for (const r of [R - HW, R + HW]) {
+      for (let a = -.4; a < 2.9; a += SEG) {
+        const m = P(r, a + SEG / 2, 0); if (m[2] > 60) items.push({ d: Math.hypot(m[2], m[0] - w / 2), r, a });
+      }
+    }
+    for (let i = 0; i < N; i++) {
+      const rel = ((((i * STEP + (i % 2 ? .27 : .44) - at + .6) % 6.2832) + 6.2832) % 6.2832) - .6;
+      const r = i % 2 ? R + HW : R - HW, half = 145 / r, m = P(r, rel, 200);
+      if (rel > -.3 && rel < 2.6 && m[2] > 90) items.push({ d: Math.hypot(m[2], m[0] - w / 2) - 140, r, a: rel, half, j: i % W.length, pic: 1 });
+    }
+    items.sort((p, q) => q.d - p.d); hits = [];
+    for (const it of items) {
+      const { r, a } = it;
+      if (!it.pic) {
+        const A = P(r, a, 900), B = P(r, a + SEG * 1.08, 900), C = P(r, a + SEG * 1.08, 0), D = P(r, a, 0);
+        if (A[2] < 60 || B[2] < 60) continue;
+        const k = Math.min(1, D[2] / 3200);
+        const lg = c.createLinearGradient(0, h * .05, 0, D[1]);
+        lg.addColorStop(0, `rgb(${246-k*6|0},${241-k*6|0},${232-k*8|0})`);
+        lg.addColorStop(.6, '#FAF6EE');
+        lg.addColorStop(1, `rgb(${238-k*4|0},${230-k*4|0},${218-k*4|0})`);
+        quad([A, B, C, D], lg); continue;
+      }
+      const fr = framed[it.j]; if (!fr) continue;
+      const a0 = a - it.half, a1 = a + it.half, flip = r > R;
+      const box = [P(r, a0, 390), P(r, a1, 390), P(r, a1, 40), P(r, a0, 40)];
+      if (box.some(p => p[2] < 90)) continue;
+      quad([P(r, a0, 376), P(r, a1, 376), P(r, a1, 20), P(r, a0, 20)], 'rgba(90,78,64,.07)');
+      wrap(fr, r, a0, a1, 40, 390, flip);
+      const l = label[it.j], la = .64 * it.half * 2;
+      wrap(l, r, flip ? a1 - la : a0, flip ? a1 : a0 + la, -58, 10, flip);
+      hits.push({ box: front, j: it.j });
+    }
+  }
+  function frame() {
+    if (!G.hidden) {
+      at += (to - at) * (calm ? 1 : .08); draw();
+      let best = 0, j = shown < 0 ? 0 : shown;
+      for (const t of hits) {
+        const p = t.box, x = (p[0][0] + p[1][0]) / 2, sz = p[3][1] - p[0][1];
+        if (x > 0 && x < w && sz > best) { best = sz; j = t.j; }
+      }
+      if (j !== shown) { shown = j; $('name').textContent = W[j][1]; }
+    }
+    requestAnimationFrame(frame);
+  }
+  function hit(x, y) {
+    for (let i = hits.length - 1; i >= 0; i--) {
+      const p = hits[i].box; let s = 0;
+      for (let k = 0; k < 4; k++) {
+        const a = p[k], b = p[(k + 1) % 4];
+        s += Math.sign((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]));
+      }
+      if (Math.abs(s) === 4) return hits[i];
+    }
+  }
+  $('open-gal').onclick = () => { G.hidden = false; };
+  $('toStudio').onclick = () => { G.hidden = true; };
+  $('tell').onclick = () => look(Math.max(0, shown));
+  G.addEventListener('wheel', e => { to += (e.deltaY + e.deltaX) * .0012; }, { passive: true });
+  cv.onpointerdown = e => { drag = { x: e.clientX, to, moved: false }; cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = e => {
+    if (!drag) { cv.style.cursor = hit(e.clientX, e.clientY) ? 'pointer' : 'grab'; return; }
+    const d = drag.x - e.clientX; if (Math.abs(d) > 6) drag.moved = true; to = drag.to + d * .0035;
+  };
+  cv.onpointerup = e => { if (drag && !drag.moved) { const t = hit(e.clientX, e.clientY); if (t) look(t.j); } drag = null; };
+  cv.onpointercancel = () => { drag = null; };
+  $('fw').onclick = () => { to += STEP; };
+  $('bk').onclick = () => { to -= STEP; };
+  addEventListener('keydown', e => {
+    if (G.hidden || $('near').open || $('post').open) return;
+    if (e.key === 'Escape') { G.hidden = true; return; }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') to += STEP;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') to -= STEP;
+  });
+  pics.forEach((im, j) => {
+    if (im.complete && im.naturalWidth) compose(j);
+    im.addEventListener('load', () => compose(j));
+  });
+  if (document.fonts) document.fonts.ready.then(() => pics.forEach((im, j) => { if (im.naturalWidth) compose(j); }));
+  addEventListener('resize', size);
+  size();
+  frame();
+}
+</script>
+<script>
+{const f=document.getElementById('front'),p=f.querySelector('.pan');let busy=false;
+f.querySelectorAll('[data-enter]').forEach(b=>b.onclick=()=>{if(busy)return;busy=true;f.classList.add('go');setInside(true);setTimeout(()=>f.hidden=true,1400)});
+const home=()=>{busy=false;f.classList.remove('go');f.hidden=false};
+['go-home','fp-street'].forEach(i=>document.getElementById(i).onclick=home);
+document.getElementById('btn-mode').onclick=home;
+p.scrollLeft=p.scrollWidth*.445-p.clientWidth/2}
+</script>
+<style>
+#hub{--ink:#171614;--ink-soft:#4F4B45;--line:#DCD5C9;--paper:#F6F2EA;--surface:#FFFDF9;--terra:#a9584f;--sans:Montserrat,sans-serif;width:min(96vw,1060px)}
+#hub .btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:14px 26px;
+  font:600 11px/1 var(--sans);
+  letter-spacing:.17em;
+  text-transform:uppercase;
+  border:1px solid var(--ink);
+  transition:background .25s,color .25s,border-color .25s,transform .25s;
+}
+#hub .btn-primary{background:var(--ink);color:var(--surface)}
+#hub .btn-primary:hover{background:var(--terra);border-color:var(--terra);transform:translateY(-2px)}
+#hub .btn-outline{background:transparent;color:var(--ink);border-color:var(--ink)}
+#hub .btn-outline:hover{background:var(--ink);color:var(--surface)}
+#hub .btn-ghost{background:transparent;color:var(--ink-soft);border-color:var(--line)}
+#hub .btn-ghost:hover{border-color:var(--ink);color:var(--ink)}
+#hub .btn-light{background:var(--surface);color:var(--ink);border-color:var(--surface)}
+#hub .btn-light:hover{background:var(--terra);border-color:var(--terra);color:var(--surface)}
+#hub .btn-dark-ghost{background:transparent;color:var(--paper);border-color:var(--dark-line)}
+#hub .btn-dark-ghost:hover{border-color:var(--terra);color:var(--paper)}
+#hub .snap-btn{
+  font:600 10px/1 var(--sans);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  padding:6px 0;
+  border-bottom:1px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+#hub .snap-btn:hover{color:var(--ink);border-color:var(--terra)}
+#hub .dlg-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:14px;
+  margin-bottom:22px;
+  border-bottom:1px solid var(--line);
+}
+#hub .dlg-label{
+  font:600 10px/1 var(--sans);
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin:0;
+}
+#hub .post-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);
+  gap:28px;
+  align-items:start;
+}
+#hub .post-canvas-wrap{
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:14px;
+}
+#hub #x-card{
+  display:block;
+  width:100%;
+  aspect-ratio:3/2;
+  background:var(--surface);
+  cursor:crosshair;
+  touch-action:none;
+  box-shadow:0 12px 30px rgba(23,22,20,.1);
+}
+#hub #x-picks{
+  display:grid;
+  grid-template-columns:repeat(9,minmax(0,1fr));
+  gap:6px;
+  margin-top:12px;
+}
+#hub #x-picks button{
+  aspect-ratio:3/4;
+  background-size:cover;
+  background-position:center;
+  border:1px solid var(--line);
+  opacity:.55;
+  transition:opacity .2s,border-color .2s;
+}
+#hub #x-picks button:hover,#hub #x-picks button.selected{opacity:1;border:2px solid var(--ink)}
+#hub .studio-group{margin-bottom:18px}
+#hub .studio-label{
+  display:block;
+  font:600 10px/1 var(--sans);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin-bottom:8px;
+}
+#hub .seg{display:flex;flex-wrap:wrap;gap:6px}
+#hub .seg button{
+  padding:8px 11px;
+  border:1px solid var(--line);
+  font:600 10px/1 var(--sans);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  transition:all .18s;
+}
+#hub .seg button:hover{border-color:var(--ink);color:var(--ink)}
+#hub .seg button.active{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+#hub .swatches{display:flex;gap:10px}
+#hub .swatch{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  border:2px solid transparent;
+  outline:1px solid var(--line);
+  transition:transform .15s;
+}
+#hub .swatch:hover{transform:scale(1.1)}
+#hub .swatch.active{outline:2px solid var(--ink);outline-offset:2px}
+#hub .studio-input{
+  width:100%;
+  font:400 13px/1.5 var(--sans);
+  color:var(--ink);
+  background:var(--paper);
+  border:1px solid var(--line);
+  padding:10px 12px;
+  transition:border-color .2s;
+}
+#hub .studio-input:focus{outline:none;border-color:var(--ink)}
+#hub .studio-actions{display:flex;flex-direction:column;gap:8px;margin-top:20px}
+#hub .studio-row{display:flex;gap:8px}
+#hub .studio-row button{flex:1}
+#hub #x-char-count{font:400 10px/1 var(--sans);color:var(--ink-soft);margin-top:6px;display:block;text-align:right}
+#hub #x-out{margin-top:16px;font:300 12px/1.6 var(--sans);color:var(--ink-soft);text-align:center}
+#hub #x-out img{margin:10px auto 0;max-width:100%;border:1px solid var(--line)}
+#hub .post-grid{grid-template-columns:1fr}
+#hub #x-picks{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:760px){#hub .post-grid{grid-template-columns:1fr}#hub #x-picks{grid-template-columns:repeat(5,1fr)}}
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px;margin-top:20px}
+#wall img{width:100%;box-shadow:0 8px 22px #0002;cursor:pointer}
+</style>
+<button id="hubBtn">Postcard studio</button>
+<dialog id="hub" aria-label="Postcard studio">
+  <div class="dlg-head">
+    <p class="dlg-label">Postcard Studio &middot; Print Ready</p>
+    <button type="button" class="snap-btn" id="x-close">Close &times;</button>
+  </div>
+  <div class="post-grid">
+    <div>
+      <div class="post-canvas-wrap">
+        <canvas id="x-card" width="1500" height="1000" aria-label="Interactive postcard canvas"></canvas>
+      </div>
+      <div id="x-picks" aria-label="Choose illustration"></div>
+      <div id="x-out"></div>
+    </div>
+    <div>
+      <div class="studio-group">
+        <span class="studio-label">Side</span>
+        <div class="seg" id="x-side-btns">
+          <button type="button" data-side="front" class="active">Front</button>
+          <button type="button" data-side="back">Back &amp; Draw</button>
+        </div>
+      </div>
+      <div class="studio-group">
+        <span class="studio-label">Front Framing</span>
+        <div class="seg" id="x-layout-btns">
+          <button type="button" data-layout="arch">Arch</button>
+          <button type="button" data-layout="bleed" class="active">Bleed</button>
+        </div><div id="x-adjust"><button type="button" class="btn btn-ghost" id="x-turn" style="margin:0 0 12px;padding:11px">Turn image &#8635;</button><label class="studio-label" for="x-zoom">Size (drag the picture to move it)</label><input type="range" id="x-zoom" min="0.5" max="3" step="0.05" value="1"></div>
+      </div>
+      <div class="studio-group">
+        <span class="studio-label">Choose your stamp</span>
+        <div id="x-stamps" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
+      </div>
+      <div class="studio-group">
+        <label class="studio-label" for="x-to-name">Addressed to</label>
+        <input class="studio-input" id="x-to-name" maxlength="32" placeholder="A friend, or yourself">
+      </div>
+      <div class="studio-group">
+        <label class="studio-label" for="x-msg">Note on the back</label>
+        <input class="studio-input" id="x-msg" maxlength="110" placeholder="Write a quiet note…">
+        <span id="x-char-count">0 / 110</span>
+      </div>
+      <div class="studio-group">
+        <span class="studio-label">Drawing Ink</span>
+        <div class="swatches" id="x-ink-btns">
+          <button type="button" class="swatch active" data-ink="#171614" style="background:#171614" aria-label="Charcoal ink"></button>
+          <button type="button" class="swatch" data-ink="#C26741" style="background:#C26741" aria-label="Terracotta ink"></button>
+          <button type="button" class="swatch" data-ink="#4B5D4D" style="background:#4B5D4D" aria-label="Sage ink"></button>
+          <button type="button" class="swatch" data-ink="#2F4658" style="background:#2F4658" aria-label="Slate blue ink"></button>
+        </div>
+      </div>
+      <div class="studio-group">
+        <span class="studio-label">Pen Nib</span>
+        <div class="seg" id="x-pen-btns">
+          <button type="button" data-pen="4" class="active">Fine</button>
+          <button type="button" data-pen="10">Brush</button>
+        </div>
+      </div>
+      <div class="studio-group"><label class="studio-label" for="x-from">From</label><input class="studio-input" id="x-from" maxlength="30" placeholder="Your name"></div>
+      <div class="studio-actions">
+        <button type="button" class="btn" id="x-pin">Pin to the wall</button><p id="x-note" role="status"></p>
+        <div class="studio-row">
+          <button type="button" class="btn btn-ghost" id="x-undo" style="padding:11px">Undo</button>
+          <button type="button" class="btn btn-ghost" id="x-clear-draw" style="padding:11px">Clear</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="x-save">Download front + back</button>
+      </div>
+    </div>
+  </div>
+
+</dialog>
+<script>
+{
+const W = [
+  ['girl',   'The book carrier',    'Books & pages', 'books'],
+  ['cafe',   'Le Coin Doux',        'Rainy cafés',   'cafes'],
+  ['tea',    'Tea for two',         'Rainy cafés',   'cafes'],
+  ['lovers', 'Tea lovers',          'Rainy cafés',   'cafes'],
+  ['books',  'Hadjer’s Books',      'Books & pages', 'books'],
+  ['read',   'The quiet chapter',   'Books & pages', 'books'],
+  ['studio', 'Loose pages',         'Books & pages', 'books'],
+  ['snow',   'Let it snow',         'Quiet seasons', 'seasons'],
+  ['swans',  'Stillness in motion', 'Quiet seasons', 'seasons']
+];
+const $=id=>document.getElementById(id),imgSrc=k=>`${k==='girl'?'girl_hd':k}.jpg`;
+/* Postcard Studio */
+const card = $('x-card'), pctx = card.getContext('2d');
+const loadImg = s => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.src = s; });
+
+let postIdx = 0, isBack = false, pLayout = 'bleed', pX = 0, pY = 0, pZoom = 1, pTurn = 0, pInk = '#171614', pWidth = 4, pPic = null, curStroke = null;
+const strokes = [];
+let pStamp = null;
+const stampPics = W.map(([k]) => { const i = new Image(); i.onload = () => paintCard(); i.src = imgSrc(k); return i; });
+const markStamp = () => [...$('x-stamps').children].forEach((b, i) => { const on = i === (pStamp ?? postIdx); b.style.outline = on ? '2px solid #105666' : 'none'; b.style.outlineOffset = '2px'; b.setAttribute('aria-pressed', on); });
+W.forEach(([k, title], i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.style.cssText = `width:44px;height:56px;padding:0;border:0;border-radius:4px;background:url(${imgSrc(k)}) center/cover`;
+  b.setAttribute('aria-label', 'Stamp: ' + title);
+  b.onclick = () => { pStamp = i; markStamp(); setPostSide(true); paintCard(); };
+  $('x-stamps').append(b);
+});
+
+W.forEach(([k, title], i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.style.backgroundImage = `url(${imgSrc(k)})`;
+  b.setAttribute('aria-label', title);
+  b.onclick = async () => {
+    postIdx = i;
+    fresh();
+    setPostSide(false);
+    markPick();
+    pPic = await loadImg(imgSrc(k));
+    paintCard();
+  };
+  $('x-picks').append(b);
+});
+
+function markPick() {
+  [...$('x-picks').children].forEach((b, i) => b.classList.toggle('selected', i === postIdx));
+  markStamp();
+}
+function setPostSide(back) {
+  isBack = back;
+  $('x-side-btns').querySelectorAll('button').forEach(b => b.classList.toggle('active', (b.dataset.side === 'back') === back));
+}
+
+function paintCard(side = isBack) {
+  const g = pctx, script = "'La Belle Aurore',cursive", serif = "'Cormorant Garamond',Georgia,serif";
+  const text = (t, x, y, px, font = serif, al = 'left') => { g.font = `${px}px ${font}`; g.textAlign = al; g.fillText(t, x, y); };
+  const rule = (x1, y1, x2, y2) => { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+  g.save(); g.fillStyle = '#fbf6ee'; g.fillRect(0, 0, 1500, 1000);
+  if (!side) {
+    if (pPic) {
+      g.imageSmoothingQuality = 'high';
+      const put = (x, y, w, h, cover) => { const k = (cover ? Math.max : Math.min)(w / pPic.width, h / pPic.height), dw = pPic.width * k, dh = pPic.height * k;
+        g.save(); g.beginPath();
+        if (pLayout === 'arch') { g.moveTo(x, y + h); g.lineTo(x, y + w / 2); g.arc(x + w / 2, y + w / 2, w / 2, Math.PI, 0); g.lineTo(x + w, y + h); } else g.rect(x, y, w, h);
+        g.clip(); g.drawImage(pPic, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); g.restore(); };
+      if (pLayout === 'bleed') { const w = 1440, x = (1500 - w) / 2, side = pTurn % 2, pw = side ? pPic.height : pPic.width, ph = side ? pPic.width : pPic.height, k = Math.max(w / pw, 940 / ph) * pZoom, dw = pw * k, dh = ph * k;
+        const mx = (w + dw) / 2 - 80, my = (940 + dh) / 2 - 80; pX = Math.max(-mx, Math.min(mx, pX)); pY = Math.max(-my, Math.min(my, pY));
+        g.save(); g.beginPath(); g.rect(x, 30, w, 940); g.clip(); g.fillStyle = '#fff'; g.fillRect(x, 30, w, 940); g.translate(750 + pX, 500 + pY); g.rotate(pTurn * Math.PI / 2); g.drawImage(pPic, -pPic.width * k / 2, -pPic.height * k / 2, pPic.width * k, pPic.height * k); g.restore(); }
+      else if (pLayout === 'arch') put(440, 60, 620, 880, true);
+      else put(60, 60, 1380, 880, false);
+    }
+    g.restore(); return;
+  }
+  g.lineWidth = 9;
+  const stripe = (x, y, dx, dy, n) => { for (let i = 0; i < n; i++) { g.strokeStyle = i % 2 ? '#6fbf8f' : '#ef8f9c'; rule(x + dx * i, y + dy * i, x + dx * i + (dx ? 22 : 9), y + dy * i + (dy ? 22 : -9)); } };
+  stripe(30, 36, 40, 0, 36); stripe(30, 964, 40, 0, 36); stripe(30, 50, 0, 40, 23); stripe(1462, 50, 0, 40, 23);
+  g.fillStyle = '#151515'; g.strokeStyle = '#333'; g.lineWidth = 2;
+  text('P O S T C A R D', 750, 120, 38, serif, 'center');
+  text('POSTCARD', 90, 330, 130); text('with love xx', 110, 420, 72, script);
+  rule(750, 190, 750, 900);
+  [['FROM: ' + $('x-from').value.trim(), 640], ['TO: ' + ($('x-to-name').value.trim() || 'Hadjer'), 780]].forEach(([t, y]) => { let px = 46; g.font = `${px}px ${script}`; while (px > 20 && g.measureText(t).width > 640) g.font = `${--px}px ${script}`; text(t, 90, y, px, script); });
+  const sp = stampPics[pStamp ?? postIdx], sx = 1240, sy = 75, sw = 180, sh = 225;
+  g.save(); g.shadowColor = '#0003'; g.shadowBlur = 14; g.shadowOffsetY = 5; g.fillStyle = '#fff'; g.fillRect(sx, sy, sw, sh); g.restore();
+  g.fillStyle = '#fbf6ee';
+  for (let x = 0; x <= sw; x += 22.5) for (const y of [sy, sy + sh]) { g.beginPath(); g.arc(sx + x, y, 7, 0, 7); g.fill(); }
+  for (let y = 22.5; y < sh; y += 22.5) for (const x of [sx, sx + sw]) { g.beginPath(); g.arc(x, sy + y, 7, 0, 7); g.fill(); }
+  if (sp.naturalWidth) { const bw = sw - 30, bh = sh - 30, k = Math.max(bw / sp.width, bh / sp.height), cw = bw / k, ch = bh / k; g.drawImage(sp, (sp.width - cw) / 2, (sp.height - ch) / 2, cw, ch, sx + 15, sy + 15, bw, bh); }
+  g.save(); g.strokeStyle = g.fillStyle = '#105666'; g.globalAlpha = .85; g.lineWidth = 3;
+  for (let k = 0; k < 4; k++) { g.beginPath(); for (let x = 915; x <= 1055; x += 6) g.lineTo(x, 230 + k * 20 + Math.sin(x / 14) * 6); g.stroke(); }
+  g.translate(1160, 285);
+  for (const r of [92, 56]) { g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); }
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `bold 19px ${serif}`;
+  const arc = (t, from, to, low) => [...t].forEach((ch, i) => { const q = from + (to - from) * i / (t.length - 1); g.save(); g.rotate(q); g.fillText(ch, 0, low ? 74 : -74); g.restore(); });
+  arc('HADJER BESSAI', -1.5, 1.5);
+  arc('\u2022 ATELIER \u2022', .9, -.9, true);
+  g.font = `34px ${script}`; g.fillText('it\u2019s me', 0, 0);
+  g.restore();
+  g.fillStyle = '#151515';
+  g.strokeStyle = '#333'; [540, 650, 760, 870].forEach(y => rule(810, y, 1400, y));
+  let l = '', y = 530; g.font = `46px ${script}`;
+  for (const word of ($('x-msg').value || 'Wish you were here!').split(/\s+/)) { const t = l ? l + ' ' + word : word;
+    if (g.measureText(t).width > 580 && l) { text(l, 815, y, 46, script); l = word; y += 110; } else l = t; }
+  text(l, 815, y, 46, script);
+  g.lineCap = g.lineJoin = 'round';
+  strokes.forEach(st => { g.strokeStyle = st.color; g.lineWidth = st.width; g.beginPath(); st.pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); });
+  g.restore();
+}
+
+const pt = e => {
+  const r = card.getBoundingClientRect();
+  return [(e.clientX - r.left) * 1500 / r.width, (e.clientY - r.top) * 1000 / r.height];
+};
+card.onpointerdown = e => {
+  if (!isBack) return;
+  card.setPointerCapture(e.pointerId);
+  curStroke = { color: pInk, width: pWidth, pts: [pt(e)] };
+  strokes.push(curStroke);
+  paintCard();
+};
+card.onpointermove = e => {
+  if (!curStroke) return;
+  curStroke.pts.push(pt(e));
+  paintCard();
+};
+card.onpointerup = card.onpointercancel = () => { curStroke = null; };
+let move = null;
+const drawDown = card.onpointerdown, drawMove = card.onpointermove, drawUp = card.onpointerup;
+card.onpointerdown = e => { if (isBack || pLayout !== 'bleed') return drawDown(e); card.setPointerCapture(e.pointerId); const p = pt(e); move = [p[0] - pX, p[1] - pY]; };
+card.onpointermove = e => { if (!move) return drawMove(e); const p = pt(e); pX = p[0] - move[0]; pY = p[1] - move[1]; paintCard(); };
+card.onpointerup = card.onpointercancel = e => { move = null; drawUp(e); };
+const fresh = () => { pX = pY = pTurn = 0; pZoom = 1; $('x-zoom').value = 1; };
+$('x-zoom').oninput = () => { pZoom = +$('x-zoom').value; setPostSide(false); paintCard(); };
+$('x-turn').onclick = () => { pTurn = (pTurn + 1) % 4; pX = pY = 0; setPostSide(false); paintCard(); };
+
+async function openPost(i = postIdx) {
+  postIdx = i;
+  setPostSide(false);
+  $('x-out').innerHTML = '';
+  markPick();
+  $('hub').showModal();
+  if (document.fonts) { await document.fonts.load("40px 'Cormorant Garamond'").catch(() => {}); await document.fonts.ready; }
+  pPic = await loadImg(imgSrc(W[postIdx][0]));
+  paintCard();
+}
+$('x-side-btns').querySelectorAll('button').forEach(b => {
+  b.onclick = () => { setPostSide(b.dataset.side === 'back'); paintCard(); };
+});
+$('x-layout-btns').querySelectorAll('button').forEach(b => {
+  b.onclick = () => {
+    pLayout = b.dataset.layout; $('x-adjust').hidden = pLayout !== 'bleed';
+    $('x-layout-btns').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+    setPostSide(false);
+    paintCard();
+  };
+});
+$('x-ink-btns').querySelectorAll('.swatch').forEach(b => {
+  b.onclick = () => {
+    pInk = b.dataset.ink;
+    $('x-ink-btns').querySelectorAll('.swatch').forEach(x => x.classList.toggle('active', x === b));
+    setPostSide(true);
+    paintCard();
+  };
+});
+$('x-pen-btns').querySelectorAll('button').forEach(b => {
+  b.onclick = () => {
+    pWidth = +b.dataset.pen;
+    $('x-pen-btns').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+    setPostSide(true);
+  };
+});
+$('x-msg').oninput = () => {
+  $('x-char-count').textContent = `${$('x-msg').value.length} / 110`;
+  setPostSide(true);
+  paintCard();
+};
+$('x-to-name').oninput = () => { setPostSide(true); paintCard(); };
+$('x-undo').onclick = () => { strokes.pop(); paintCard(); };
+$('x-clear-draw').onclick = () => { strokes.length = 0; paintCard(); };
+$('x-close').onclick = () => $('hub').close();
+$('hub').onclick = e => { if (e.target === $('hub')) $('hub').close(); };
+
+let dl = null;
+window.claude?.use?.('downloads').then(d => { dl = d; });
+
+$('x-save').onclick = async () => {
+  if (!pPic) return;
+  const out = document.createElement('canvas');
+  out.width = 1620; out.height = 2180;
+  const g = out.getContext('2d');
+  g.fillStyle = '#f0f0f0'; g.fillRect(0, 0, 1620, 2180);
+  g.shadowColor = '#0003'; g.shadowBlur = 24; g.shadowOffsetY = 8;
+  paintCard(false); g.drawImage(card, 60, 60);
+  paintCard(true);  g.drawImage(card, 60, 1120);
+  paintCard();
+  const blob = await new Promise(r => out.toBlob(r, 'image/png'));
+  if (dl) {
+    try { await dl.save({ filename: 'hadjer-bessai-postcard.png', data: blob }); return; } catch {}
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'hadjer-bessai-postcard.png';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  const img = new Image();
+  img.src = out.toDataURL('image/png');
+  img.alt = 'Generated postcard front and back';
+  $('x-out').replaceChildren('Saved! On mobile, press and hold below:', img);
+};
+
+
+let col=null,started=false;
+const ok=u=>typeof u==='string'&&u.startsWith('data:image/jpeg;base64,');
+async function wall(){if(started)return;started=true;
+ const db=window.claude?await claude.use('db'):null;
+ if(!db){$('x-note').textContent='The shared wall isn’t available here.';$('wall').textContent='The shared wall isn’t available here.';return}
+ col=db.collection('cards');
+ col.onSnapshot(s=>$('wall').replaceChildren(...s.docs.map(d=>d.data()).filter(d=>ok(d.f)&&ok(d.b)).sort((a,b)=>b.t-a.t).map(d=>{const i=new Image();i.src=d.f;i.alt='Postcard';i.onclick=()=>i.src=i.src===d.f?d.b:d.f;return i})),()=>{$('x-note').textContent='The wall couldn’t load. Reload and try again.'})}
+window.openPost=()=>{openPost()};
+$('hubBtn').onclick=window.openPost;window.startWall=wall;
+const snap=back=>{paintCard(back);const c=document.createElement('canvas');c.width=600;c.height=400;c.getContext('2d').drawImage(card,0,0,600,400);return c.toDataURL('image/jpeg',.7)};
+$('x-from').oninput=()=>{setPostSide(true);paintCard()};
+$('x-pin').onclick=async()=>{if(!pPic||!col){$('x-note').textContent='The wall isn’t ready yet. Try again in a moment.';return}
+ const d={f:snap(false),b:snap(true),t:Date.now()};paintCard();
+ try{await col.doc(d.t+'-'+Math.random().toString(36).slice(2,8)).set(d);$('x-note').textContent='Your postcard is on the wall.'}catch(e){$('x-note').textContent='Your card wasn’t saved. Only invited contributors can pin cards.'}};
+$('hub').addEventListener('click',e=>{if(e.target===$('hub'))$('hub').close()});
+$('x-close').onclick=()=>$('hub').close();
+}
+</script>
+<style>
+body #studio{background:#f7f4d5}
+body .c-gallery{background:radial-gradient(circle at 85% 12%,#d3968c99 0 9%,transparent 30%),linear-gradient(170deg,#d5dfae,#a9bd7c)}
+body .c-window{background:radial-gradient(circle at 12% 18%,#f7f4d5aa,transparent 35%),linear-gradient(170deg,#b9d6d3,#7fadb0)}
+body .c-desk{background:radial-gradient(circle at 90% 80%,#83995888,transparent 40%),linear-gradient(170deg,#f2cbc3,#dca59b)}
+body .c-balcony{background:radial-gradient(circle at 20% 85%,#d3968caa,transparent 35%),linear-gradient(170deg,#f7f4d5,#c5d39a)}
+body .corner-title,body .corner-num,body .corner-hint{color:#0A3323}
+body .pill,body .pill.active,body .fp-btn,#hubBtn,#hub button,#front .btn,body #enter-cta{background:rgba(255,255,255,.28);color:#0A3323;border:1px solid rgba(255,255,255,.65);border-radius:980px;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);box-shadow:inset 0 1px 0 #fff9,0 6px 24px #0a33231f;letter-spacing:0;text-transform:none;font:500 14px/1 -apple-system,BlinkMacSystemFont,Montserrat,sans-serif;padding:11px 18px;transition:background .25s}
+body .pill:hover,body .fp-btn:hover,#hubBtn:hover,#hub button:hover,#front .btn:hover{background:rgba(255,255,255,.55)}
+body .pill.active,body .fp-btn.active{background:rgba(255,255,255,.65)}
+#hub{background:radial-gradient(circle at 10% 8%,#d3968c 0,transparent 28%),radial-gradient(circle at 95% 55%,#839958 0,transparent 40%),linear-gradient(160deg,#105666,#0A3323);color:#F7F4D5;border-radius:28px}
+#hub button{color:#F7F4D5;background:rgba(255,255,255,.14);border-color:#ffffff55}#hub button:hover{color:#0A3323}
+#hub input,#hub textarea,#hub select{background:#ffffffe0;border-radius:14px}
+.pc{background:none;box-shadow:none;padding:0;perspective:1000px;cursor:pointer;color:#0A3323}
+.turn{display:grid;transform-style:preserve-3d;transition:transform .7s}.turned .turn{transform:rotateY(180deg)}
+.pc .face{grid-area:1/1;width:100%;min-height:240px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:9px solid #f7f4d5;box-shadow:0 10px 24px #0005;box-sizing:border-box}
+.pc img.face{height:100%;max-height:260px;object-fit:cover}
+.pc .back{transform:rotateY(180deg);background:#f7f4d5;margin:0;padding:10px}
+#preview{max-width:380px;margin:10px auto}
+@media(prefers-reduced-motion:reduce){.turn{transition:none}}
+</style>
+<style>
+body .c-gallery{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%20420%27%20fill%3D%27none%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%3E%3Cg%20stroke%3D%27%23105666%27%3E%3Cpath%20d%3D%27M70%20420C66%20330%2090%20270%2074%20180M74%20300C40%20290%2022%20262%2024%20232C58%20238%2076%20262%2074%20300M80%20260C112%20246%20128%20220%20126%20190C94%20198%2078%20224%2080%20260M74%20200C50%20184%2042%20156%2050%20132C76%20146%2086%20170%2074%20200%27/%3E%3C/g%3E%3Cpath%20stroke%3D%27%23a9584f%27%20d%3D%27M150%200V70M118%20110Q122%2070%20150%2070T182%20110Z%27/%3E%3C/svg%3E") left 8px bottom 50px/auto 62% no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%20420%27%20fill%3D%27none%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%3E%3Cg%20stroke%3D%27%23105666%27%3E%3Cpath%20d%3D%27M50%20400V150C50%2070%20190%2070%20190%20150V400ZM120%2090V400M50%20190H190M50%20270H190%27/%3E%3C/g%3E%3Cpath%20stroke%3D%27%23a9584f%27%20d%3D%27M30%2060q12%20-12%2022%200q10%20-12%2022%200M150%2040q10%20-10%2019%200q9%20-10%2019%200%27/%3E%3C/svg%3E") right 8px bottom 50px/auto 62% no-repeat,#fff}
+body .c-window{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%20420%27%20fill%3D%27none%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%3E%3Cg%20stroke%3D%27%23105666%27%3E%3Cpath%20d%3D%27M50%20400V150C50%2070%20190%2070%20190%20150V400ZM120%2090V400M50%20190H190M50%20270H190%27/%3E%3C/g%3E%3Cpath%20stroke%3D%27%23a9584f%27%20d%3D%27M30%2060q12%20-12%2022%200q10%20-12%2022%200M150%2040q10%20-10%2019%200q9%20-10%2019%200%27/%3E%3C/svg%3E") left 8px bottom 50px/auto 62% no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%20420%27%20fill%3D%27none%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20stroke%3D%27%23a9584f%27%20d%3D%27M120%20250C96%20224%20100%20190%20120%20170C140%20190%20144%20224%20120%20250ZM120%20250C84%20248%2062%20224%2058%20196C90%20196%20112%20218%20120%20250ZM120%20250C156%20248%20178%20224%20182%20196C150%20196%20128%20218%20120%20250Z%27/%3E%3Cpath%20stroke%3D%27%23105666%27%20d%3D%27M20%20300C50%20270%20190%20270%20220%20300C190%20330%2050%20330%2020%20300ZM120%20300L190%20286M40%20370q20%20-10%2040%200t40%200t40%200t40%200%27/%3E%3C/svg%3E") right 8px bottom 50px/auto 62% no-repeat,#fff}
+body .c-desk{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%20420%27%20fill%3D%27none%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%3E%3Cg%20stroke%3D%27%23105666%27%3E%3Cpath%20d%3D%27M70%20420C66%20330%2090%20270%2074%20180M74%20300C40%20290%2022%20262%2024%20232C58%20238%2076%20262%2074%20300M80%20260C112%20246%20128%20220%20126%20190C94%20198%2078%20224%2080%20260M74%20200C50%20184%2042%20156%2050%20132C76%20146%2086%20170%2074%20200%27/%3E%3C/g%3E%3Cpath%20stroke%3D%27%23a9584f%27%20d%3D%27M150%200V70M118%20110Q122%2070%20150%2070T182%20110Z%27/%3E%3C/svg%3E") left 8px bottom 50px/auto 62% no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%20420%27%20fill%3D%27none%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20stroke%3D%27%23a9584f%27%20d%3D%27M120%20250C96%20224%20100%20190%20120%20170C140%20190%20144%20224%20120%20250ZM120%20250C84%20248%2062%20224%2058%20196C90%20196%20112%20218%20120%20250ZM120%20250C156%20248%20178%20224%20182%20196C150%20196%20128%20218%20120%20250Z%27/%3E%3Cpath%20stroke%3D%27%23105666%27%20d%3D%27M20%20300C50%20270%20190%20270%20220%20300C190%20330%2050%20330%2020%20300ZM120%20300L190%20286M40%20370q20%20-10%2040%200t40%200t40%200t40%200%27/%3E%3C/svg%3E") right 8px bottom 50px/auto 62% no-repeat,#fff}
+body .c-balcony{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%20420%27%20fill%3D%27none%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20stroke%3D%27%23a9584f%27%20d%3D%27M120%20250C96%20224%20100%20190%20120%20170C140%20190%20144%20224%20120%20250ZM120%20250C84%20248%2062%20224%2058%20196C90%20196%20112%20218%20120%20250ZM120%20250C156%20248%20178%20224%20182%20196C150%20196%20128%20218%20120%20250Z%27/%3E%3Cpath%20stroke%3D%27%23105666%27%20d%3D%27M20%20300C50%20270%20190%20270%20220%20300C190%20330%2050%20330%2020%20300ZM120%20300L190%20286M40%20370q20%20-10%2040%200t40%200t40%200t40%200%27/%3E%3C/svg%3E") left 8px bottom 50px/auto 62% no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20240%20420%27%20fill%3D%27none%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%3E%3Cg%20stroke%3D%27%23105666%27%3E%3Cpath%20d%3D%27M70%20420C66%20330%2090%20270%2074%20180M74%20300C40%20290%2022%20262%2024%20232C58%20238%2076%20262%2074%20300M80%20260C112%20246%20128%20220%20126%20190C94%20198%2078%20224%2080%20260M74%20200C50%20184%2042%20156%2050%20132C76%20146%2086%20170%2074%20200%27/%3E%3C/g%3E%3Cpath%20stroke%3D%27%23a9584f%27%20d%3D%27M150%200V70M118%20110Q122%2070%20150%2070T182%20110Z%27/%3E%3C/svg%3E") right 8px bottom 50px/auto 62% no-repeat,#fff}
+body .soft-frame,body .soft-frame.arch{background:#fffdf5;border:1px solid #0A332340;border-radius:3px;padding:6px;box-shadow:0 8px 24px #0a33231a}
+body .soft-frame.arch{border-radius:999px 999px 3px 3px}
+body .soft-frame::before,body .soft-frame::after,body .pin-card::before{display:none}
+body .soft-frame .art-fill{border:0;border-radius:inherit;box-shadow:none}
+body .pin-card{background:#fffdf5;border:1px solid #0A332340;padding:6px;box-shadow:none;transform:none}
+body .frame-cap{background:none;border:0;box-shadow:none}
+</style>
+<style>body #studio,body .studio-floor,body .floorplan-bar{background:#fff}body .studio-floor::after{display:none}</style>
+<style>
+#hub{background:#fff;color:#0A3323;border-radius:24px}
+#hub button{color:#0A3323;background:#fff;border:1px solid #0A332330;box-shadow:none}
+#hub input,#hub textarea{background:#fff;border:0;border-bottom:1px solid #0A332340;border-radius:0}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:6px 2px}
+#hub .thumbs button{flex:none;width:54px;height:68px;padding:2px;border-radius:4px}#hub .thumbs img{width:100%;height:100%;object-fit:cover}
+#hub .thumbs button[aria-pressed=true]{border:2px solid #a9584f}
+#preview{max-width:460px;margin:14px auto}
+.pc{container-type:inline-size;color:#2b2a26}
+.pc .turn>.face{min-height:0;height:auto;aspect-ratio:3/2;width:100%;box-sizing:border-box;border:0;background:#f6efdc;box-shadow:0 8px 22px #0000002b;overflow:hidden}
+.pc .front{padding:3cqw}.pc .front img{width:100%;height:100%;max-height:none;object-fit:contain;display:block}
+.pc .turn>.back{display:grid;grid-template-columns:55% 45%;gap:0;margin:0;padding:4cqw;font:4.6cqw/1.45 'La Belle Aurore',cursive}
+.pc p{margin:0}.pc .note{padding-right:3cqw;border-right:1px solid #0006;text-align:center;overflow:hidden;overflow-wrap:anywhere;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2090%27%20fill%3D%27none%27%20stroke%3D%27%2366702f%27%20stroke-width%3D%271.3%27%3E%3Cpath%20d%3D%27M95%2088C70%2076%2055%2060%2040%2042M62%2066c-4-16%204-22%2014-22-1%2012-5%2018-14%2022M52%2055c-16%202-22-5-24-14%2012-1%2019%204%2024%2014%27/%3E%3Cg%20stroke%3D%27%23a9584f%27%3E%3Cpath%20d%3D%27M40%2042c-14%204-24-6-18-15-8-10%204-22%2013-14%204-12%2020-8%2018%204%2012%202%2010%2018-2%2017%202%2010-6%2014-11%208z%27/%3E%3Ccircle%20cx%3D%2737%27%20cy%3D%2728%27%20r%3D%274%27/%3E%3C/g%3E%3C/svg%3E") left bottom/19cqw no-repeat}
+.pc .note p{font-size:4.4cqw}
+.pc .side{border:0;padding-left:3cqw;display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.pc img.stamp{align-self:flex-end;float:none;width:14cqw;height:17cqw;object-fit:cover;padding:1cqw;background:#fff;border:1.2cqw dotted #f6efdc;outline:1px solid #0003;transform:rotate(3deg);margin-bottom:auto}
+.pc .line{border-bottom:1px dotted #0008;margin-top:2cqw}
+</style>
+<style>
+#btn-light,#btn-sketch{display:none!important}
+body #studio{background:#fbfbf5;overflow-y:auto;display:block}
+body #studio>:not(#rows){display:none!important}
+#rows{color:#66702f;padding:0 20px 90px}
+.work{max-width:960px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:80px 0;border-bottom:1px solid #9994}
+.work:last-child{border:0}.work:nth-child(even)>:first-child{order:2}
+.work img,.work video{width:auto;max-width:100%;max-height:68vh;margin:auto;display:block;border:1px solid #66702f66}
+.work h2{font:400 clamp(40px,5vw,62px)/1.15 'La Belle Aurore',cursive;margin:0 0 14px}
+.work p{font:14px/1.8 'Courier Prime',monospace;max-width:340px;margin:0}
+@media(max-width:700px){.work{grid-template-columns:1fr;gap:22px;padding:44px 0}.work:nth-child(even)>:first-child{order:0}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap">
+<script>
+{const rows=document.createElement('div');rows.id='rows';
+W.forEach(([k,title])=>{const a=document.createElement('article');a.className='work';
+ const m=document.createElement('img');
+ if(VIDEOS.has(k)){m.src=(window.F||String)(k+'.jpg');m.alt=title}else{m.src=(k==='girl'?'girl_hd':k)+'.jpg';m.alt=title;m.loading='lazy'}
+ const t=document.createElement('div'),h=document.createElement('h2'),p=document.createElement('p');h.textContent=title;p.textContent=STORY[k];t.append(h,p);a.append(m,t);rows.append(a)});
+document.getElementById('studio').append(rows)}
+</script>
+<div id="expo" hidden><button type="button" id="expoBack">Back to the house</button><h2>The postcard wall</h2><p>Tap a card to turn it over.</p><div id="wall"></div></div>
+<style>
+#hubBtn{display:none}
+#rows{overflow-x:hidden}
+.work{opacity:0;transform:translate(-90px,70px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.work:nth-child(even){transform:translate(90px,0)}
+.work.in{opacity:1;transform:none}
+.end{text-align:center;padding:80px 0}.end h2{font:400 clamp(40px,6vw,64px)/1.2 'La Belle Aurore',cursive;margin:0 0 20px}
+.end button,#expoBack{margin:6px;padding:12px 22px;border-radius:980px;border:1px solid #66702f55;background:#ffffff99;color:#66702f;font:500 14px Montserrat,sans-serif;cursor:pointer;backdrop-filter:blur(20px)}
+#expo{position:fixed;inset:0;z-index:80;overflow:auto;background:#fbfbf5;color:#66702f;text-align:center;padding:20px}
+#expo[hidden]{display:none}#expo h2{font:400 clamp(40px,7vw,76px)/1.2 'La Belle Aurore',cursive;margin:20px 0 0}
+#expo #wall{max-width:1100px;margin:30px auto;gap:48px 36px}
+#expo #wall img{transform:rotate(-1.5deg)}#expo #wall img:nth-child(even){transform:rotate(1.8deg)}
+@media(prefers-reduced-motion:reduce){.work{opacity:1;transform:none!important;transition:none}}
+</style>
+<script>
+{const rows=document.getElementById('rows'),list=[...rows.children];
+for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
+rows.append(...list);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+list.forEach(a=>io.observe(a));
+const end=document.createElement('section');end.className='end';
+end.innerHTML='<h2>Come see the gallery</h2><button type="button">Make a postcard</button><button type="button">Enter the gallery</button>';
+const [make,visit]=end.querySelectorAll('button'),expo=document.getElementById('expo');
+make.onclick=()=>window.openPost();
+visit.onclick=()=>window.walk();
+document.getElementById('expoBack').onclick=()=>expo.hidden=true;
+rows.append(end)}
+</script>
+<div id="g-gal" hidden><canvas id="g-room" aria-label="Curved moss green gallery"></canvas>
+<button type="button" class="g-b" id="g-toList">Back to the house</button>
+<button type="button" class="g-b" id="g-bk" aria-label="Previous work">&larr;</button><button type="button" class="g-b" id="g-fw" aria-label="Next work">&rarr;</button>
+<div id="g-info"><h2 id="g-name"></h2><button type="button" class="g-b" id="g-tell">Look closer</button><div id="g-gal-dots"></div></div></div>
+<dialog id="g-view"><div id="g-big"></div><form method="dialog"><button class="g-b">Close</button></form></dialog>
+<style>
+#g-gal{position:fixed;inset:0;z-index:90;background:#fff;color:#0A3323}#g-gal[hidden]{display:none}
+#g-room{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.g-b{padding:11px 18px;border-radius:980px;border:1px solid #10566640;background:#ffffffcc;color:#105666;box-shadow:0 4px 14px #0a332318;font:500 14px Montserrat,sans-serif;cursor:pointer;backdrop-filter:blur(16px)}
+#g-toList{position:absolute;top:16px;right:16px}#g-bk,#g-fw{position:absolute;left:14px;top:42%}#g-fw{top:calc(42% + 52px)}
+#g-info{position:absolute;left:20px;bottom:18px;right:20px}#g-name{font:400 clamp(38px,7vw,76px)/1.1 'La Belle Aurore',cursive;margin:0 0 8px}
+#g-gal-dots{display:flex;gap:4px;overflow-x:auto;margin-top:10px}#g-gal-dots button{background:none;border:0;color:#105666;opacity:.75;cursor:pointer}#g-gal-dots .active{opacity:1;text-decoration:underline}
+#g-view{border:0;border-radius:16px;background:#fff;color:#105666;text-align:center;max-width:min(92vw,620px)}#g-view::backdrop{background:#0a3323cc}
+#g-view img,#g-view video{max-width:100%;max-height:60vh;border:10px solid #fff;box-shadow:0 14px 34px #0a332340}#g-view h2{color:#0A3323}#g-view .g-b{display:inline-block}
+</style>
+<script>
+{
+const $ = id => document.getElementById(id);
+const moss = (() => { const t = document.createElement('canvas'); t.width = t.height = 220; const x = t.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 220, 220);
+  for (let i = 0; i < 0; i++) { x.fillStyle = i % 2 ? 'rgba(255,255,255,.14)' : 'rgba(150,115,60,.05)'; x.fillRect(Math.random() * 220, Math.random() * 220, 1 + Math.random() * 2, 1 + Math.random() * 2); }
+  return document.createElement('canvas').getContext('2d').createPattern(t, 'repeat'); })();
+function look(j) { const k = W[j][0], m = document.createElement('img');
+  m.src = imgSrc(k); m.alt = W[j][1];
+  const h = document.createElement('h2'), p = document.createElement('p'); h.textContent = W[j][1]; p.textContent = STORY[k];
+  $('g-big').replaceChildren(m, h, p); $('g-view').showModal(); }
+/* Upgraded Architectural Curved Gallery */
+{
+  const G = $('g-gal'), cv = $('g-room'), c = cv.getContext('2d');
+  const R = 1400, HW = 430, N = 27, STEP = Math.PI * 2 / N, SEG = Math.PI / 90, TAU = Math.PI * 2;
+  const pics = W.map(([k]) => {
+    const im = new Image();
+    im.src = imgSrc(k);
+    return im;
+  });
+  let hz = .39, at = 0, to = 0, shown = -1, drag = null, w = 0, h = 0, f = 0, hits = [];
+  const Y = .17, cy = Math.cos(Y), sy = Math.sin(Y);
+  const framed = [], labels = [];
+
+  W.forEach(([, title], j) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'gdot';
+    b.textContent = `0${j + 1}`;
+    b.setAttribute('aria-label', `Jump to ${title}`);
+    b.onclick = () => jumpToWork(j);
+    $('g-gal-dots').append(b);
+  });
+
+  function jumpToWork(j) {
+    let bestTo = to, bestDiff = Infinity;
+    for (let i = 0; i < N; i++) {
+      if (i % W.length !== j) continue;
+      const offset = i % 2 ? .27 : .44;
+      const targetRel = i % 2 ? .58 : .44;
+      const base = i * STEP + offset - targetRel;
+      const diff = ((((base - to + Math.PI) % TAU) + TAU) % TAU) - Math.PI;
+      if (Math.abs(diff) < Math.abs(bestDiff)) {
+        bestDiff = diff;
+        bestTo = to + diff;
+      }
+    }
+    to = bestTo;
+  }
+
+  function P(r, rel, y) {
+    const x = -R + r * Math.cos(rel), z = r * Math.sin(rel);
+    const X = x * cy + z * sy, Z = -x * sy + z * cy;
+    return [w / 2 + f * X / Z, h * hz - f * (y - 200) / Z, Z];
+  }
+  function size() {
+    const q = Math.min(2, devicePixelRatio || 1);
+    w = innerWidth; h = innerHeight;
+    hz = w < h ? .46 : .39;
+    cv.width = w * q; cv.height = h * q;
+    c.setTransform(q, 0, 0, q, 0, 0);
+    f = Math.max(w * .42, Math.min(h * .78, w * .9));
+  }
+  const quad = (p, fill) => {
+    c.beginPath();
+    p.forEach((v, i) => i ? c.lineTo(v[0], v[1]) : c.moveTo(v[0], v[1]));
+    c.fillStyle = fill;
+    c.fill();
+  };
+  function wrap(img, r, a0, a1, y0, y1, flip) {
+    const s0 = P(r, a0, 200), s1 = P(r, a1, 200);
+    const n = Math.max(8, Math.min(160, Math.abs(s1[0] - s0[0]) / 2 | 0));
+    const sw = img.width / n;
+    for (let i = 0; i < n; i++) {
+      const u = flip ? a1 - (a1 - a0) * i / n : a0 + (a1 - a0) * i / n;
+      const v = flip ? a1 - (a1 - a0) * (i + 1) / n : a0 + (a1 - a0) * (i + 1) / n;
+      const A = P(r, u, y1), B = P(r, v, y1), C = P(r, u, y0), D = P(r, v, y0);
+      if (A[2] < 90 || B[2] < 90) continue;
+      c.save();
+      c.transform((B[0] - A[0]) / sw, (B[1] - A[1]) / sw, 0, (C[1] - A[1] + D[1] - B[1]) / 2 / img.height, A[0], A[1]);
+      c.drawImage(img, i * sw, 0, sw, img.height, 0, 0, sw + 1.5, img.height);
+      c.restore();
+    }
+  }
+  function compose(j) {
+    const im = pics[j];
+    if (!im.naturalWidth) return;
+    const o = document.createElement('canvas');
+    o.width = 500; o.height = 680;
+    const x = o.getContext('2d');
+    x.fillStyle = '#fff';
+    x.fillRect(0, 0, 500, 680);
+    const s = Math.max(430 / im.width, 610 / im.height);
+    const sw = 430 / s, sh = 610 / s;
+    x.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, 35, 35, 430, 610);
+    framed[j] = o;
+
+    // Minimalist signed museum plaque
+    const l = document.createElement('canvas');
+    l.width = 1000; l.height = 296;
+    const t = l.getContext('2d');
+    t.scale(2, 2);
+    t.fillStyle = '#D3968C';
+    t.font = '600 22px "Montserrat",sans-serif';
+    t.fillText(`0${j + 1}`, 4, 28);
+    t.fillStyle = '#0A3323';
+    t.font = '600 30px "Montserrat",sans-serif';
+    t.fillText(W[j][1].toUpperCase(), 48, 28);
+    t.fillStyle = '#839958';
+    t.font = '400 44px "La Belle Aurore",cursive';
+    t.fillText('Hadjer Bessai', 4, 92);
+    labels[j] = l;
+  }
+
+  function draw() {
+    c.fillStyle = moss;
+    c.fillRect(0, 0, w, h);
+    const fl = c.createLinearGradient(0, h * hz, 0, h);
+    fl.addColorStop(0, 'rgba(10,51,35,.02)');
+    fl.addColorStop(1, 'rgba(10,51,35,.07)');
+    quad([[0, h * hz], [w, h * hz], [w, h], [0, h]], fl);
+    const items = [];
+    for (const r of [R - HW, R + HW]) {
+      for (let a = -.4; a < 2.9; a += SEG) {
+        const m = P(r, a + SEG / 2, 0);
+        if (m[2] > 60) items.push({ d: Math.hypot(m[2], m[0] - w / 2), r, a });
+      }
+    }
+    for (let i = 0; i < N; i++) {
+      const rel = ((((i * STEP + (i % 2 ? .27 : .44) - at + .6) % TAU) + TAU) % TAU) - .6;
+      const r = i % 2 ? R + HW : R - HW, half = 145 / r, m = P(r, rel, 200);
+      if (rel > -.3 && rel < 2.6 && m[2] > 90) {
+        items.push({ d: Math.hypot(m[2], m[0] - w / 2) - 140, r, a: rel, half, j: i % W.length, pic: 1 });
+      }
+    }
+    items.sort((p, q) => q.d - p.d);
+    hits = [];
+
+    for (const it of items) {
+      const { r, a } = it;
+      if (!it.pic) {
+        const A = P(r, a, 900), B = P(r, a + SEG * 1.08, 900), C = P(r, a + SEG * 1.08, 0), D = P(r, a, 0);
+        if (A[2] < 60 || B[2] < 60) continue;
+        const k = Math.min(1, D[2] / 3200);
+        quad([A, B, C, D], moss);
+        quad([A, B, C, D], `rgba(10,51,35,${k * .025})`);
+        quad([P(r, a, 32), P(r, a + SEG * 1.08, 32), C, D], 'rgba(10,51,35,.07)');
+        continue;
+      }
+      const fr = framed[it.j];
+      if (!fr) continue;
+      const a0 = a - it.half, a1 = a + it.half, flip = r > R;
+      const box = [P(r, a0, 390), P(r, a1, 390), P(r, a1, 40), P(r, a0, 40)];
+      if (box.some(p => p[2] < 90)) continue;
+      const rf = flip ? r - 34 : r + 34;
+      const front = [P(rf, a0, 390), P(rf, a1, 390), P(rf, a1, 40), P(rf, a0, 40)];
+      if (front.some(p => p[2] < 90)) continue;
+      // soft shadow on the wall
+      c.save(); c.shadowColor = 'rgba(10,51,35,.42)'; c.shadowBlur = 45; c.shadowOffsetY = 22; quad(box, '#fff'); c.restore();
+      // the four side faces give the frame its depth
+      quad([box[0], box[1], front[1], front[0]], '#f6f6f6');
+      quad([box[3], box[2], front[2], front[3]], '#bfc3c0');
+      quad([box[0], box[3], front[3], front[0]], '#dde0de');
+      quad([box[1], box[2], front[2], front[1]], '#dde0de');
+      wrap(fr, rf, a0, a1, 40, 390, flip);
+      const lb = labels[it.j], la = .66 * it.half * 2;
+      wrap(lb, r, flip ? a1 - la : a0, flip ? a1 : a0 + la, -62, 6, flip);
+      hits.push({ box, j: it.j });
+    }
+  }
+
+  function frame() {
+    if (!G.hidden) {
+      at += (to - at) * (calm ? 1 : .08);
+      draw();
+      let best = 0, j = shown < 0 ? 0 : shown;
+      for (const t of hits) {
+        const p = t.box, x = (p[0][0] + p[1][0]) / 2, sz = p[3][1] - p[0][1];
+        if (x > 0 && x < w && sz > best) { best = sz; j = t.j; }
+      }
+      if (j !== shown) { shown = j; $('g-name').textContent = W[j][1]; [...$('g-gal-dots').children].forEach((x, i) => x.classList.toggle('active', i === j)); }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function hit(x, y) {
+    for (let i = hits.length - 1; i >= 0; i--) {
+      const p = hits[i].box;
+      let s = 0;
+      for (let k = 0; k < 4; k++) {
+        const a = p[k], b = p[(k + 1) % 4];
+        s += Math.sign((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]));
+      }
+      if (Math.abs(s) === 4) return hits[i];
+    }
+  }
+
+  $('g-tell').onclick = () => look(Math.max(0, shown));
+  G.addEventListener('wheel', e => { to += (e.deltaY + e.deltaX) * .0012; }, { passive: true });
+  cv.onpointerdown = e => { drag = { x: e.clientX, to, moved: false }; cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = e => {
+    if (!drag) { cv.style.cursor = hit(e.clientX, e.clientY) ? 'pointer' : 'grab'; return; }
+    const d = drag.x - e.clientX;
+    if (Math.abs(d) > 6) drag.moved = true;
+    to = drag.to + d * .0035;
+  };
+  cv.onpointerup = e => {
+    if (drag && !drag.moved) { const t = hit(e.clientX, e.clientY); if (t) look(t.j); }
+    drag = null;
+  };
+  cv.onpointercancel = () => { drag = null; };
+  $('g-fw').onclick = () => { to += STEP; };
+  $('g-bk').onclick = () => { to -= STEP; };
+
+  addEventListener('keydown', e => {
+    if (G.hidden || $('g-view').open) return;
+    if (e.key === 'Escape') { room(false); return; }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') to += STEP;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') to -= STEP;
+    const k = +e.key;
+    if (k > 0 && k <= W.length) jumpToWork(k - 1);
+  });
+
+  function room(on) {
+    G.hidden = !on;
+    document.body.style.overflow = on ? 'hidden' : '';
+  }
+  $('g-toList').onclick = () => room(false);
+
+  pics.forEach((im, j) => {
+    if (im.complete && im.naturalWidth) compose(j);
+    im.addEventListener('load', () => compose(j));
+  });
+  if (document.fonts) {
+    document.fonts.ready.then(() => pics.forEach((im, j) => { if (im.naturalWidth) compose(j); }));
+  }
+
+  addEventListener('resize', size);
+  size();
+  room(false);
+  frame();
+  window.walk = () => { size(); room(true); };
+}
+
+
+}
+</script>
+<style>#hub #x-card{aspect-ratio:3/2;width:100%}#hub .post-canvas-wrap{background:#f0f0f0}
+#x-pin,#x-note,#expo{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans&family=Cormorant+Garamond&display=swap">
+<style>
+#hub,#hub .post-canvas-wrap{background:#faf8f4}#hub .post-canvas-wrap{border:0;padding:0}
+#hub .studio-label,#hub .studio-input,#hub button{font-family:'DM Sans',sans-serif;letter-spacing:0;text-transform:none}
+#hub .studio-label{font-size:14px;color:#7a746b}#hub .studio-group{margin-bottom:22px}
+#hub .studio-input{background:none;border:0;border-bottom:1px solid #ddd8cf;border-radius:0;font-size:17px;color:#3a352f}
+#hub #x-side-btns{gap:28px;border-bottom:1px solid #e8e3da}
+#hub #x-side-btns button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;padding:8px 0;color:#7a746b;font-size:16px}
+#hub #x-side-btns button.active{border-color:#3a352f;color:#3a352f}
+#hub #x-layout-btns,#hub #x-pen-btns,#hub #x-orient{display:inline-flex;gap:2px;padding:4px;background:#f1eee7;border-radius:10px}
+#hub #x-layout-btns button,#hub #x-pen-btns button,#hub #x-orient button{background:none;border:1.5px solid transparent;border-radius:7px;box-shadow:none;padding:9px 20px;color:#7a746b}
+#hub #x-layout-btns button.active,#hub #x-pen-btns button.active,#hub #x-orient button.active{background:#fff;border-color:#3a352f;color:#3a352f}
+#hub #x-adjust{margin-bottom:22px}#hub #x-adjust[hidden]{display:none}#hub #x-orient{margin-bottom:12px}#hub #x-zoom{display:block;width:100%;accent-color:#3a352f}
+#hub .btn,#hub .snap-btn{background:#f1eee7;border:0;border-radius:10px;color:#3a352f;box-shadow:none;padding:12px 18px}
+#hub .swatch{width:30px;height:30px;padding:0;border-radius:50%;border:0}#hub .swatch.active{outline:1.5px solid #8a847a;outline-offset:4px}
+</style>
+
+<style>
+/* inside the pink house: same writing as the gallery */
+body #studio{background:#fff}
+#rows{color:#105666}
+body .topbar{background:#fff;border-color:#0A33231f}body .topbar .brand,body .topbar .brand *{color:#0A3323}body .topbar .pill{color:#105666;border-color:#10566640;font-family:Montserrat,sans-serif}
+.work{border-color:#0A33231f}
+.work img,.work video{border:10px solid #fff;box-shadow:0 22px 45px #0a332340,0 4px 12px #0a33231f}
+.work h2{color:#0A3323}
+.work p{font:400 15px/1.8 Montserrat,sans-serif;color:#105666}
+.end{text-align:center}
+#rows .end h2{font:400 clamp(38px,7vw,76px)/1.15 'La Belle Aurore',cursive;color:#0A3323}
+body #rows .end button{margin:6px;padding:11px 18px;border-radius:980px;border:1px solid #10566640;background:#fff;color:#105666;box-shadow:0 4px 14px #0a332318;font:500 14px Montserrat,sans-serif;cursor:pointer}
+</style>
+
+<dialog id="book" aria-label="My 2D animations">
+  <button type="button" class="bk-btn" id="bk-close">Close &times;</button>
+  <div id="bk-stage"></div>
+  <div class="bk-nav"><button type="button" class="bk-btn" id="bk-prev">&larr; Page back</button><span id="bk-count" aria-live="polite"></span><button type="button" class="bk-btn" id="bk-next">Turn the page &rarr;</button></div>
+</dialog>
+<style>
+.to-book{text-align:center;padding:64px 0 40px}
+body #rows .to-book h2,#book h2{font:400 clamp(34px,6vw,60px)/1.2 'La Belle Aurore',cursive;color:#0A3323;margin:0 0 16px}
+body #rows .to-book button,#book .bk-btn{padding:11px 18px;border-radius:980px;border:1px solid #10566640;background:#fff;color:#105666;box-shadow:0 4px 14px #0a332318;font:500 14px Montserrat,sans-serif;cursor:pointer}
+#book{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:14px;box-sizing:border-box;background:#fff;text-align:center}
+#book[open]{display:flex;flex-direction:column;align-items:center;gap:12px}
+#bk-close{align-self:flex-end}
+#bk-stage{flex:1;min-height:0;width:min(100%,560px);position:relative;perspective:1600px}
+.leaf{position:absolute;inset:0;box-sizing:border-box;display:flex;flex-direction:column;padding:18px 18px 8px 26px;background:linear-gradient(90deg,#e9e1d2,#fffdf8 26px);border-radius:3px 10px 10px 3px;box-shadow:0 18px 40px #0a332335,3px 3px 0 #f1ece0,6px 6px 0 #e8e2d4;transform-origin:left center;backface-visibility:hidden}
+.leaf img{flex:1;min-height:0;width:100%;object-fit:contain}
+#book .leaf h2{font-size:clamp(28px,5vw,42px);margin:8px 0 0}
+.bk-nav{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font:500 13px Montserrat,sans-serif;color:#105666}
+#book .bk-btn:disabled{opacity:.35;cursor:default}
+</style>
+<script>
+{
+const $=id=>document.getElementById(id), src=n=>window.F?window.F(n):n, rows=$('rows');
+const A=[['tea','Tea for two'],['studio','Loose pages'],['swans','Stillness in motion'],['snow','Let it snow'],['cafe','Le Coin Doux']];
+let at=0,busy=false;
+const sec=document.createElement('section');sec.className='to-book';
+sec.innerHTML='<h2>My 2D animations</h2><button type="button">Open the animation book</button>';
+rows.insertBefore(sec,rows.querySelector('.end'));
+function leaf(i){const d=document.createElement('div');d.className='leaf';
+  const v=document.createElement('img');v.src=src(A[i][0]+'.webp');v.alt=A[i][1];
+  const h=document.createElement('h2');h.textContent=A[i][1];d.append(v,h);return d}
+const label=()=>{$('bk-count').textContent=`Animation ${at+1} of ${A.length}`;$('bk-prev').disabled=at===0;$('bk-next').disabled=at===A.length-1};
+function turn(step){const to=at+step;if(busy||to<0||to>=A.length)return;
+  const old=$('bk-stage').firstElementChild,neu=leaf(to),fwd=step>0;at=to;label();
+  if(fwd)$('bk-stage').prepend(neu);else $('bk-stage').append(neu);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){old.remove();return}
+  busy=true;const flat={transform:'rotateY(0deg)'},gone={transform:'rotateY(-100deg)',opacity:.2};
+  (fwd?old:neu).animate(fwd?[flat,gone]:[gone,flat],{duration:700,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{old.remove();busy=false}}
+sec.querySelector('button').onclick=()=>{at=0;busy=false;const d=leaf(0);$('bk-stage').replaceChildren(d);label();$('book').showModal()};
+$('bk-next').onclick=()=>turn(1);$('bk-prev').onclick=()=>turn(-1);
+$('bk-close').onclick=()=>$('book').close();
+$('book').addEventListener('close',()=>$('bk-stage').replaceChildren());
+$('book').addEventListener('keydown',e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});
+}
+</script>
+<style>
+/* header drawn to match the street */
+#front{background:#FEFDEF;justify-content:flex-start;--sw:max(100vw,900px)}
+#front .intro{flex:1 0 auto;position:relative;z-index:2;display:grid;grid-template-columns:auto auto;grid-template-areas:"title girl" "knock girl";justify-content:center;align-content:center;align-items:center;column-gap:5vw;padding:18px 16px 0;pointer-events:none}
+#front .intro h1{grid-area:title;margin:0;font:400 clamp(58px,min(12vw,20vh),180px)/1.2 'La Belle Aurore',cursive;color:#1f1b18;transform:rotate(-3deg);white-space:nowrap}
+#front .girl{grid-area:girl;height:clamp(150px,36vh,460px);max-width:30vw;object-fit:contain;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(#000 72%,transparent 99%);mask-image:linear-gradient(#000 72%,transparent 99%)}
+#front #knock,#front #knock:hover{grid-area:knock;justify-self:center;pointer-events:auto;cursor:pointer;background:none;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:4px 10px;color:#B8575A;font:400 clamp(24px,min(3.4vw,5.5vh),48px)/1.4 'La Belle Aurore',cursive;text-decoration:underline wavy 1.5px;text-underline-offset:10px;transition:transform .2s}
+#front #knock:hover{transform:scale(1.05)}
+#front #knock:focus-visible{outline:2px dashed #B8575A;outline-offset:6px}
+#front{--h:min(calc(var(--sw) * .45),66vh)}
+#front .pan{margin-top:min(0px,calc(var(--sw) * .29 - var(--h)));overflow-y:hidden}
+#front .scene{aspect-ratio:auto;height:var(--h);transform-origin:45% 70%}
+#front .street{object-position:bottom;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}
+#front .door{left:39.7%;top:auto;bottom:calc(var(--sw) * .0495);width:11.9%;height:calc(var(--sw) * .22)}
+@media(max-width:700px){#front .intro{grid-template-columns:auto;grid-template-areas:"title" "girl" "knock";justify-items:center}#front .girl{height:30vh;max-width:80vw}#front .intro h1{font-size:clamp(56px,19vw,110px)}}
+@media(prefers-reduced-motion:reduce){#knock{transition:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap">
+<style>
+#front .intro h1{font-size:clamp(72px,min(15vw,25vh),250px);line-height:1.1;-webkit-text-stroke:.022em #1f1b18}
+#front #knock,#front #knock:hover{color:#B94F5C;font:800 clamp(18px,min(2.4vw,3.6vh),32px)/1.3 Montserrat,sans-serif;text-decoration:none;text-align:center}
+#knock svg{display:block;width:1.6em;height:1.25em;margin:4px auto 0;fill:none;stroke:currentColor;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){#front .intro h1{font-size:clamp(68px,21vw,130px)}}
+</style>
+<style>
+#front .petals{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+#front .petals i{position:absolute;top:-24px;border-radius:100% 0 100% 0;opacity:.85;animation:petal linear infinite}
+@keyframes petal{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(var(--x),27vh) rotate(100deg) rotateY(50deg)}50%{transform:translate(calc(var(--x) * .2),54vh) rotate(190deg)}75%{transform:translate(var(--x),81vh) rotate(280deg) rotateY(50deg)}100%{transform:translate(calc(var(--x) * .4),110vh) rotate(380deg)}}
+@media(prefers-reduced-motion:reduce){#front .petals{display:none}}
+</style>
+</body>
+</html>

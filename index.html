@@ -1,154 +1,1374 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hadjer Bessai, the drawing house</title>
-<meta name="claude:search" content="Illustration portfolio of Hadjer Bessai shaped like a quiet house. Arched windows open onto rooms of drawings with short stories, a door leads to a curved gallery and a letterbox makes postcards.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:ital,wght@0,300;0,500;1,300&display=swap">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hadjer Bessai — Architecture &amp; Illustration</title>
+<meta name="description" content="Minimalist illustration portfolio of Hadjer Bessai, architect and illustrator. Quiet spaces, rainy cafés, animated drawings, a curved gallery, and a postcard studio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap">
 <style>
-:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:border-box}
-body{margin:0;background:#bfdcec;color:#4a453d;font:300 15px/1.9 Montserrat,system-ui,sans-serif}
-.house{min-height:100vh;margin:0 14px;padding:min(19vw,150px) 5vw 60px;background:#f2eee3;text-align:center;clip-path:polygon(0 min(17vw,130px),66% 12px,100% min(10vw,76px),100% 100%,0 100%);position:relative}
-h1{font:700 clamp(40px,6vw,76px)/1 Caveat,cursive;margin:0;rotate:-3deg}h2{font:500 14px Montserrat,sans-serif;letter-spacing:.2em;margin:28px 0 20px}
-.hand{font:500 24px/1.4 Caveat,cursive;margin:8px 0}
-.windows{display:flex;flex-wrap:wrap;justify-content:center;gap:36px 6vw}
-.arch{display:block;width:min(250px,74vw);color:inherit;text-decoration:none}
-.arch img,.pic{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:999px 999px 6px 6px;border:8px solid #fffcf4;box-shadow:0 0 0 1px #4a453d55;transition:translate .4s}
-.arch:hover img,.pic:hover{translate:0 -8px}
-.doors{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin-top:64px;border-top:1px solid #4a453d55;padding-top:32px}
-.btn,dialog button{font:500 14px Montserrat,sans-serif;color:#4a453d;background:#fffcf4;border:1px solid #4a453d88;border-radius:40px;padding:10px 20px;cursor:pointer;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid #8e2f35;outline-offset:4px}
-.piece{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:32px 7vw;max-width:900px;margin:0 auto 90px;text-align:left}.piece:nth-of-type(even){flex-direction:row-reverse}
-.piece>button{width:min(320px,80vw);padding:0;border:0;background:none;cursor:pointer}.piece>div{width:min(360px,80vw)}.piece h3{font:700 34px/1.1 Caveat,cursive;margin:0}
-dialog{border:0;border-radius:8px;background:#f2eee3;width:min(94vw,720px);padding:22px}dialog::backdrop{background:#2f2a22aa}
-.hand+p{margin-top:0}.row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:8px 0}#card{display:block;width:100%;aspect-ratio:3/2}
-#picks{display:flex;gap:6px;overflow-x:auto;padding:8px 0}dialog #picks button{flex:none;width:44px;height:58px;padding:0;border-radius:2px;background-size:cover}
-input{width:100%;font:300 16px Montserrat,sans-serif;border:0;border-bottom:1px solid #4a453d;background:none;padding:8px 0}#out img{max-width:100%}
-</style></head><body>
-<main class="house" id="house"></main>
-<dialog id="post"><div class="row"><button id="close">Back</button><button id="flip">Turn it over</button></div>
-<canvas id="card" width="1500" height="1000" aria-label="Postcard. Draw on the back."></canvas>
-<div id="picks"></div><input id="msg" maxlength="110" aria-label="Your message" placeholder="Write a few words…">
-<div class="row"><button id="undo">Undo line</button><button id="save">Keep this postcard</button></div><div id="out"></div></dialog>
-<script>
-const STORY={"girl": "She said she would only borrow one. Then there was the pink one with her name on it, and Little Women, which she has read before and will read again. Now her chin is up, her arms are complaining, and she is not putting a single book back.", "cafe": "The lamp outside has just come on and the stones are still wet. She holds the cup close, more for her hands than for the taste. Her books wait on the table. For once, nobody is waiting for her.", "tea": "It rained hard enough to fill every dip in the pavement. They came in to wait it out and ordered tea. The rain may have stopped a while ago. Neither of them has looked.", "lovers": "Two stools, one small counter, and a sign that says open. He leans back as if he has all afternoon. She is in the middle of telling him something, and by the look of it, he wants the ending.", "books": "A yellow building that leans a little, leaves spilling from the top, and books crowded into one dark doorway. Above it, the sign says Hadjer’s Books. Some places are drawn first and hoped for afterwards.", "read": "The tall window is open to the whole city, and she has turned her chair to her book instead. The shawl has slipped. The tea has probably gone cold. She will look up at the end of the chapter, or the one after.", "studio": "The page in front of her was behaving until a moment ago. She closed her eyes to find one word, and the others took their chance to leave. She isn’t chasing them yet. The good ones come back.", "snow": "She stopped in the middle of her walk, hands deep in her pockets. The red scarf is the loudest thing for miles. Let it snow, the drawing says three times, the way you do when you don’t want something to end.", "swans": "The lilies were busy being bright and dropping petals everywhere. The two swans didn’t notice. They bowed their heads towards each other and stayed like that, which is a whole conversation if you are a swan."};
+:root{
+  color-scheme:light;
+  --bg:#FAF9F6;
+  --surface:#FFFFFF;
+  --ink:#161616;
+  --muted:#595652;
+  --line:#E4E0D8;
+  --accent:#8C3238;
+  --font-ui:'Montserrat',system-ui,-apple-system,sans-serif;
+  --font-sign:'La Belle Aurore',cursive;
+  --max:1160px;
+}
 
-const $=id=>document.getElementById(id);let n=0;
-const W=[['girl','The book carrier'],['cafe','Le Coin Doux'],['tea','Tea for two'],['lovers','Tea lovers'],['books','Hadjer’s Books'],['read','The quiet chapter'],['studio','Loose pages'],['snow','Let it snow'],['swans','Stillness in motion']];
-const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s}),v={hidden:true,pause(){},play(){}};
-document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>b.classList.toggle('sketch'));
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()),{threshold:.3});document.querySelectorAll('video').forEach(e=>o.observe(e))}
-W.forEach(([k,t],i)=>{const p=document.createElement('button');p.style.backgroundImage=`url(v/${k=='girl'?'girl_hd':k}.jpg)`;p.setAttribute('aria-label',t);p.onclick=async()=>{n=i;back=false;pic=await load(`v/${k=='girl'?'girl_hd':k}.jpg`);paint()};$('picks').append(p)});
-/* postcard */
-const card=$('card'),x=card.getContext('2d'),strokes=[];let back=false,line=null,pic=null;
-function paint(side=back){x.fillStyle='#fffdf9';x.fillRect(0,0,1500,1000);x.fillStyle='#34313a';x.textAlign='center';
-if(!side){if(!pic)return;const s=Math.min(1360/pic.width,840/pic.height),w=pic.width*s,h=pic.height*s;x.drawImage(pic,750-w/2,50,w,h);x.font='300 36px "Montserrat",sans-serif';x.fillText(W[n][1],750,955);return}
-let size=60;const m=$('msg').value;do{x.font=`300 ${size--}px "Montserrat",sans-serif`}while(x.measureText(m).width>1360);x.fillText(m,750,180);x.font='28px "Montserrat",sans-serif';x.fillText('from Hadjer Bessai',750,940);
-x.strokeStyle='#8d4a68';x.lineWidth=5;x.lineCap=x.lineJoin='round';strokes.forEach(l=>{x.beginPath();l.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.stroke()})}
-const at=e=>{const r=card.getBoundingClientRect();return[(e.clientX-r.left)*1500/r.width,(e.clientY-r.top)*1000/r.height]};
-card.onpointerdown=e=>{if(!back)return;card.setPointerCapture(e.pointerId);strokes.push(line=[at(e)])};card.onpointermove=e=>{if(line){line.push(at(e));paint()}};card.onpointerup=card.onpointercancel=()=>line=null;
-const openPost=async()=>{v.pause();back=false;$('out').innerHTML='';$('post').showModal();pic=await load(`v/${W[n][0]}.jpg`);paint()};
-$('close').onclick=()=>$('post').close();$('post').onclose=()=>{if(!v.hidden)v.play().catch(()=>{})};
-$('flip').onclick=()=>{back=!back;paint()};$('msg').oninput=()=>{back=true;paint()};$('undo').onclick=()=>{strokes.pop();paint()};
-let dl=null;window.claude?.use('downloads').then(d=>dl=d);
-$('save').onclick=async()=>{if(!pic)return;const o=document.createElement('canvas');o.width=1500;o.height=2040;const g=o.getContext('2d');paint(false);g.drawImage(card,0,0);paint(true);g.drawImage(card,0,1040);paint();
-if(dl){try{await dl.save({filename:'postcard.png',data:await new Promise(r=>o.toBlob(r,'image/png'))});return}catch(e){}}
-const i=new Image();i.src=o.toDataURL();i.alt='Your postcard';$('out').replaceChildren('Press and hold, or right-click, to save it.',i)};
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 14px/1.75 var(--font-ui);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
 
-const ROOMS={cafes:['Rainy cafés','cafe',['cafe','tea','lovers']],books:['Books and pages','books',['girl','books','read','studio']],seasons:['Quiet seasons','swans',['snow','swans']]};
-const title=k=>W.find(a=>a[0]===k)[1];
-function go(){const r=ROOMS[location.hash.slice(1)];
-$('house').innerHTML=r?`<a class="btn" href="#home">Back to the front of the house</a><h1 style="margin:32px 0 60px">${r[0]}</h1>`+r[2].map(k=>`<div class="piece"><button data-p="${k}" aria-label="Look closer at ${title(k)}"><img class="pic" src="v/${k}.jpg" alt="${title(k)}"></button><div><h3>${title(k)}</h3><p>${STORY[k]}</p></div></div>`).join('')
-:`<h1>Hadjer Bessai</h1><p class="hand">architect, illustrator and keeper of quiet things</p><h2>Come in</h2><div class="windows">${Object.entries(ROOMS).map(([id,a])=>`<a class="arch" href="#${id}"><img src="v/${a[1]}.jpg" alt=""><p class="hand">${a[0]}</p></a>`).join('')}</div><div class="doors"><button class="btn" id="dg">Walk the gallery</button><button class="btn" id="open">✉ The letterbox: make a postcard</button></div>`;
-document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>look(W.findIndex(a=>a[0]===b.dataset.p)));
-if(!r){$('dg').onclick=()=>walk();$('open').onclick=openPost}scrollTo(0,0)}
-addEventListener('hashchange',go);
-</script>
-<style>
-#gal{position:fixed;inset:0;z-index:20;overflow:hidden;background:#fbf1de;color:#3b3652;font:500 13px/1.6 Montserrat,sans-serif;touch-action:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Top bar */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:rgba(250,249,246,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{
+  max-width:var(--max);
+  margin:0 auto;
+  height:68px;
+  padding:0 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand{
+  font:400 28px/1 var(--font-sign);
+  color:var(--ink);
+  white-space:nowrap;
+  transform:translateY(3px);
+}
+.nav{
+  display:flex;
+  align-items:center;
+  gap:28px;
+}
+.nav a,.nav button{
+  font:500 11px/1 var(--font-ui);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  transition:color .2s;
+  white-space:nowrap;
+}
+.nav a:hover,.nav button:hover,.nav a.active{color:var(--accent)}
+
+/* Main container */
+main{
+  max-width:var(--max);
+  margin:0 auto;
+  padding:0 28px 96px;
+}
+
+/* Shared type helpers */
+.eyebrow{
+  font:500 11px/1 var(--font-ui);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:0;
+}
+.sign{
+  font:400 clamp(26px,3vw,34px)/1.25 var(--font-sign);
+  color:var(--ink);
+  margin:0;
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px 24px;
+  font:500 11px/1 var(--font-ui);
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  border:1px solid var(--ink);
+  transition:background .2s,color .2s,border-color .2s;
+}
+.btn-solid{background:var(--ink);color:var(--surface)}
+.btn-solid:hover{background:var(--accent);border-color:var(--accent)}
+.btn-outline{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-outline:hover{border-color:var(--ink);color:var(--ink)}
+.btn-link{
+  font:500 11px/1 var(--font-ui);
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  color:var(--ink);
+  border-bottom:1px solid var(--line);
+  padding-bottom:6px;
+  transition:color .2s,border-color .2s;
+}
+.btn-link:hover{color:var(--accent);border-color:var(--accent)}
+
+/* Hero */
+.hero{
+  padding:clamp(72px,11vw,136px) 0 clamp(60px,8vw,96px);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+.hero-title{
+  font:400 clamp(56px,9vw,108px)/1.05 var(--font-sign);
+  color:var(--ink);
+  margin:22px 0 18px;
+  font-weight:400;
+}
+.hero-sub{
+  max-width:460px;
+  margin:0;
+  color:var(--muted);
+  font:300 15px/1.8 var(--font-ui);
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:16px 24px;
+  margin-top:38px;
+}
+
+/* Rooms section */
+.section{padding:clamp(56px,7vw,88px) 0 0}
+.section-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:36px;
+  padding-bottom:16px;
+  border-bottom:1px solid var(--line);
+}
+.section-head h2{
+  font:500 12px/1 var(--font-ui);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  margin:0;
+  color:var(--ink);
+}
+.section-head span{
+  font:400 12px/1 var(--font-ui);
+  color:var(--muted);
+}
+
+.rooms-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:36px 28px;
+}
+.room-card{display:block;group:true}
+.mat{
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:12px;
+  transition:border-color .25s;
+}
+.room-card:hover .mat{border-color:var(--ink)}
+.mat-crop{
+  aspect-ratio:3/4;
+  overflow:hidden;
+  background:#EFECE6;
+}
+.mat-crop img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+.room-card:hover .mat-crop img{transform:scale(1.03)}
+.room-meta{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:16px;
+}
+.room-title{
+  font:500 13px/1.3 var(--font-ui);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  margin:0;
+  color:var(--ink);
+}
+.room-num{
+  font:400 11px/1 var(--font-ui);
+  letter-spacing:.12em;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.room-desc{
+  margin:8px 0 0;
+  font:300 13px/1.65 var(--font-ui);
+  color:var(--muted);
+}
+.room-card:hover .room-title{color:var(--accent)}
+
+/* Archive index */
+.archive-list{border-top:1px solid var(--line)}
+.archive-row{
+  width:100%;
+  display:grid;
+  grid-template-columns:44px 1fr auto 28px;
+  align-items:center;
+  gap:16px;
+  padding:18px 4px;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+  transition:color .2s,padding-left .2s;
+}
+.archive-row:hover{color:var(--accent);padding-left:10px}
+.archive-row .idx{
+  font:400 11px/1 var(--font-ui);
+  letter-spacing:.14em;
+  color:var(--muted);
+}
+.archive-row .title{
+  font:500 14px/1.3 var(--font-ui);
+  letter-spacing:.02em;
+}
+.archive-row .cat{
+  font:400 11px/1 var(--font-ui);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.archive-row .arr{
+  text-align:right;
+  font-size:15px;
+  color:var(--muted);
+}
+.archive-row:hover .arr{color:var(--accent)}
+
+/* Room interior page */
+.room-header{
+  padding:clamp(44px,6vw,72px) 0 40px;
+  border-bottom:1px solid var(--line);
+}
+.back-link{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font:500 11px/1 var(--font-ui);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:28px;
+  transition:color .2s;
+}
+.back-link:hover{color:var(--accent)}
+.room-header h1{
+  font:500 clamp(26px,4vw,42px)/1.15 var(--font-ui);
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  margin:14px 0 12px;
+}
+.room-header p.room-lead{
+  font:400 26px/1.35 var(--font-sign);
+  color:var(--muted);
+  margin:0;
+}
+
+.piece{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(32px,6vw,84px);
+  align-items:center;
+  padding:clamp(48px,6vw,80px) 0;
+  border-bottom:1px solid var(--line);
+}
+.piece:nth-of-type(even) .piece-media{order:2}
+.piece-frame{
+  position:relative;
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:14px;
+}
+.media-btn{
+  position:relative;
+  display:block;
+  width:100%;
+  aspect-ratio:3/4;
+  overflow:hidden;
+  background:#EFECE6;
+}
+.media-btn img,.media-btn video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.media-btn .sketch-img{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity .45s ease;
+}
+.piece-frame.show-sketch .sketch-img{opacity:1}
+
+.media-controls{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+  margin-top:12px;
+}
+.toggle-group{display:inline-flex;gap:14px}
+.mini-btn{
+  font:500 10px/1 var(--font-ui);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+  padding:4px 0;
+  border-bottom:1px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+.mini-btn:hover,.mini-btn[aria-pressed="true"]{
+  color:var(--ink);
+  border-color:var(--ink);
+}
+.mini-btn.accent-hover:hover{color:var(--accent);border-color:var(--accent)}
+
+.piece-body .idx{
+  font:500 11px/1 var(--font-ui);
+  letter-spacing:.2em;
+  color:var(--muted);
+  margin:0 0 14px;
+}
+.piece-body h3{
+  font:500 clamp(22px,2.8vw,30px)/1.2 var(--font-ui);
+  letter-spacing:.02em;
+  margin:0 0 20px;
+}
+.piece-body .story{
+  font:300 15px/1.9 var(--font-ui);
+  color:#353330;
+  margin:0 0 28px;
+  max-width:44ch;
+}
+.piece-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:16px 24px;
+}
+
+/* Footer */
+.site-footer{
+  max-width:var(--max);
+  margin:0 auto;
+  padding:28px 28px 48px;
+  border-top:1px solid var(--line);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.footer-sign{
+  font:400 24px/1 var(--font-sign);
+  color:var(--ink);
+}
+.footer-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:20px;
+  font:400 11px/1 var(--font-ui);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.footer-meta button:hover,.footer-meta a:hover{color:var(--accent)}
+
+/* Dialog base (lightbox & postcard) */
+dialog{
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  padding:28px;
+  max-height:94vh;
+  overflow:auto;
+}
+dialog::backdrop{background:rgba(22,22,22,.72)}
+
+.dlg-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:16px;
+  margin-bottom:20px;
+  border-bottom:1px solid var(--line);
+}
+.dlg-title{
+  font:500 11px/1 var(--font-ui);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:0;
+}
+
+/* Lightbox (#near) */
+#near{width:min(94vw,920px)}
+.near-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  gap:32px;
+  align-items:center;
+}
+.near-media{
+  position:relative;
+  background:var(--bg);
+  border:1px solid var(--line);
+  padding:10px;
+}
+.near-stage{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  max-height:66vh;
+}
+.near-stage img,.near-stage video{
+  max-height:66vh;
+  width:auto;
+  max-width:100%;
+  object-fit:contain;
+}
+.near-stage .sketch-img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  opacity:0;
+  transition:opacity .4s ease;
+  background:var(--bg);
+}
+.near-media.show-sketch .sketch-img{opacity:1}
+#nt{
+  font:500 clamp(22px,2.8vw,28px)/1.2 var(--font-ui);
+  margin:0 0 12px;
+}
+#nt-sign{
+  font:400 22px/1.2 var(--font-sign);
+  color:var(--muted);
+  margin:0 0 18px;
+}
+#story{
+  font:300 15px/1.85 var(--font-ui);
+  color:#353330;
+  margin:0 0 28px;
+}
+
+/* Postcard (#post) */
+#post{width:min(94vw,760px)}
+#card{
+  display:block;
+  width:100%;
+  aspect-ratio:3/2;
+  border:1px solid var(--line);
+  background:var(--surface);
+  cursor:crosshair;
+  touch-action:none;
+}
+#picks{
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding:14px 0 8px;
+}
+#picks button{
+  flex:none;
+  width:46px;
+  height:60px;
+  background-size:cover;
+  background-position:center;
+  border:1px solid var(--line);
+  opacity:.62;
+  transition:opacity .2s,border-color .2s;
+}
+#picks button:hover,#picks button.selected{
+  opacity:1;
+  border:2px solid var(--ink);
+}
+#msg{
+  width:100%;
+  font:300 14px/1.5 var(--font-ui);
+  color:var(--ink);
+  background:transparent;
+  border:0;
+  border-bottom:1px solid var(--line);
+  padding:12px 0;
+  margin:6px 0 18px;
+  transition:border-color .2s;
+}
+#msg:focus{outline:none;border-color:var(--ink)}
+.post-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.post-hint{
+  font:300 12px/1.5 var(--font-ui);
+  color:var(--muted);
+  margin:0;
+}
+#out{
+  margin-top:16px;
+  font:300 12px/1.6 var(--font-ui);
+  color:var(--muted);
+  text-align:center;
+}
+#out img{
+  margin:12px auto 0;
+  max-width:100%;
+  border:1px solid var(--line);
+}
+
+/* Minimal curved gallery (#gal) */
+#gal{
+  position:fixed;
+  inset:0;
+  z-index:20;
+  overflow:hidden;
+  background:#F6F4EF;
+  color:var(--ink);
+  font:400 12px/1.5 var(--font-ui);
+  touch-action:none;
+}
+#gal[hidden]{display:none}
 #room{display:block;width:100%;height:100%;cursor:grab}
 #gal>*:not(canvas){position:absolute}
-.ui{font:500 13px Montserrat,sans-serif;color:#3b3652;background:#fdf7ea;border:1px solid #3b3652;border-radius:40px;padding:9px 16px;cursor:pointer}
-.round{width:44px;height:44px;padding:0;left:2vw;font-size:18px}
-#now{left:2vw;bottom:calc(16px + env(safe-area-inset-bottom,0px));right:2vw;pointer-events:none}
-#now h2{letter-spacing:0;margin:0;font:600 clamp(38px,7vw,108px)/1.1 Oswald,sans-serif;text-transform:uppercase}
-#now p{margin:0;letter-spacing:.14em;text-transform:uppercase}
-#side{right:2vw;bottom:calc(20px + env(safe-area-inset-bottom,0px));text-align:right}
-#near{border:0;background:#fdf7ea;width:min(92vw,560px);text-align:center}#near img,#near video{max-width:100%;max-height:70vh}
-#toGal{position:fixed;z-index:10;right:16px;top:calc(14px + env(safe-area-inset-top,0px))}
-@media(max-width:700px){#side{bottom:auto;top:64px}#side p{display:none}.round{top:auto!important;bottom:170px}#fw{left:auto;right:2vw}}
-#near[open]{display:flex;flex-wrap:wrap;gap:24px;width:min(94vw,860px);max-height:92vh;padding:22px;align-items:center;justify-content:center}#near #nm{flex:1 1 260px}#near>div+div{flex:1 1 260px;text-align:left}#story{font:300 16px/1.9 Montserrat,sans-serif;color:#3b3652}
-#near img,#near video{max-height:66vh}
+.gal-top{
+  left:24px;
+  right:24px;
+  top:calc(18px + env(safe-area-inset-top,0px));
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  pointer-events:none;
+}
+.gal-top>*{pointer-events:auto}
+.gal-brand{
+  font:400 26px/1 var(--font-sign);
+  color:var(--ink);
+}
+.gal-pill{
+  font:500 10px/1 var(--font-ui);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--ink);
+  background:rgba(255,255,255,.92);
+  border:1px solid var(--line);
+  padding:11px 16px;
+  transition:border-color .2s,color .2s,background .2s;
+}
+.gal-pill:hover{border-color:var(--ink)}
+.gal-round{
+  width:42px;
+  height:42px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(255,255,255,.92);
+  border:1px solid var(--line);
+  font-size:15px;
+  left:24px;
+}
+.gal-round:hover{border-color:var(--ink)}
+#now{
+  left:24px;
+  right:24px;
+  bottom:calc(24px + env(safe-area-inset-bottom,0px));
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:20px;
+  pointer-events:none;
+}
+#now-info{pointer-events:auto}
+#now p.eyebrow{margin-bottom:8px;color:var(--muted)}
+#name{
+  font:500 clamp(22px,3.8vw,44px)/1.08 var(--font-ui);
+  letter-spacing:-.01em;
+  margin:0 0 14px;
+  color:var(--ink);
+}
+#gal-hint{
+  font:400 11px/1.6 var(--font-ui);
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  text-align:right;
+  margin:0;
+}
+
+@media(max-width:780px){
+  .topbar-in{padding:0 18px}
+  .nav{gap:16px}
+  .nav a,.nav button{font-size:10px;letter-spacing:.12em}
+  main{padding:0 18px 72px}
+  .site-footer{padding:24px 18px 40px}
+  .rooms-grid{grid-template-columns:1fr;gap:40px}
+  .piece{grid-template-columns:1fr;gap:24px}
+  .piece:nth-of-type(even) .piece-media{order:0}
+  .near-grid{grid-template-columns:1fr;gap:20px}
+  .archive-row{grid-template-columns:34px 1fr 20px;gap:12px}
+  .archive-row .cat{display:none}
+  #gal-hint{display:none}
+  .gal-round{top:auto!important;bottom:148px}
+  #fw{left:auto;right:24px}
+  dialog{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .mat-crop img,.media-btn .sketch-img,.near-stage .sketch-img{transition:none}
+}
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap">
-<button class="ui" id="toGal" hidden>Gallery</button>
-<div id="gal"><canvas id="room" aria-label="A curved gallery of Hadjer’s drawings"></canvas>
-<b style="left:2vw;top:calc(16px + env(safe-area-inset-top,0px));font-size:17px">Hadjer Bessai</b>
-<button class="ui round" id="bk" style="top:38%" aria-label="Walk back">&larr;</button><button class="ui round" id="fw" style="top:calc(38% + 54px)" aria-label="Walk forward">&rarr;</button>
-<div id="side"><p>Scroll or drag to walk round<br>Click a painting to look closer</p><button class="ui" id="toList">Back to the house</button></div>
-<div id="now"><p>You are walking past</p><h2 id="name" aria-live="polite"></h2><button class="ui" id="tell" style="pointer-events:auto">Read its story</button></div></div>
-<dialog id="near"><div id="nm"></div><div><p class="hand" id="nt"></p><p id="story"></p><button class="ui" id="nx">Close</button></div></dialog>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#home" aria-label="Hadjer Bessai home">Hadjer Bessai</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#home" id="nav-work">Work</a>
+      <button type="button" id="nav-gal">Gallery</button>
+      <button type="button" id="nav-post">Postcard</button>
+    </nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer class="site-footer">
+  <span class="footer-sign">Hadjer Bessai</span>
+  <div class="footer-meta">
+    <span>Architecture &amp; Illustration</span>
+    <button type="button" id="ft-gal">Gallery</button>
+    <button type="button" id="ft-post">Postcard</button>
+  </div>
+</footer>
+
+<!-- Artwork Lightbox -->
+<dialog id="near" aria-label="Artwork details">
+  <div class="dlg-bar">
+    <p class="dlg-title" id="near-room">Exhibition</p>
+    <button type="button" class="mini-btn" id="nx">Close &times;</button>
+  </div>
+  <div class="near-grid">
+    <div class="near-media" id="near-media">
+      <div class="near-stage" id="nm"></div>
+      <div class="media-controls">
+        <div class="toggle-group">
+          <button type="button" class="mini-btn" id="near-final" aria-pressed="true">Final</button>
+          <button type="button" class="mini-btn" id="near-sketch" aria-pressed="false">Sketch</button>
+        </div>
+        <span class="eyebrow" style="font-size:10px" id="near-type">Illustration</span>
+      </div>
+    </div>
+    <div>
+      <h3 id="nt"></h3>
+      <p id="nt-sign">Hadjer Bessai</p>
+      <p id="story"></p>
+      <button type="button" class="btn btn-outline" id="near-postcard">Make a postcard</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Postcard Studio -->
+<dialog id="post" aria-label="Postcard studio">
+  <div class="dlg-bar">
+    <p class="dlg-title">Postcard Studio</p>
+    <button type="button" class="mini-btn" id="close">Close &times;</button>
+  </div>
+  <canvas id="card" width="1500" height="1000" aria-label="Postcard canvas. Flip over to write or draw on the back."></canvas>
+  <div id="picks" aria-label="Choose an illustration"></div>
+  <input id="msg" maxlength="110" aria-label="Message on the back" placeholder="Write a short note for the back…">
+  <div class="post-actions">
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <button type="button" class="btn btn-outline" id="flip">Turn over</button>
+      <button type="button" class="btn btn-outline" id="undo">Undo</button>
+      <button type="button" class="btn btn-outline" id="clear-draw">Clear</button>
+    </div>
+    <button type="button" class="btn btn-solid" id="save">Download postcard</button>
+  </div>
+  <p class="post-hint" style="margin-top:12px">Turn the card over to draw directly on the back with your cursor or finger.</p>
+  <div id="out"></div>
+</dialog>
+
+<!-- Curved Gallery -->
+<div id="gal" hidden>
+  <canvas id="room" aria-label="Curved gallery of Hadjer Bessai drawings"></canvas>
+  <div class="gal-top">
+    <span class="gal-brand">Hadjer Bessai</span>
+    <button type="button" class="gal-pill" id="toList">Exit gallery &times;</button>
+  </div>
+  <button type="button" class="gal-round" id="bk" style="top:42%" aria-label="Previous wall">&larr;</button>
+  <button type="button" class="gal-round" id="fw" style="top:calc(42% + 52px)" aria-label="Next wall">&rarr;</button>
+  <div id="now">
+    <div id="now-info">
+      <p class="eyebrow">Now viewing</p>
+      <h2 id="name" aria-live="polite"></h2>
+      <button type="button" class="btn btn-solid" id="tell">Read story</button>
+    </div>
+    <p id="gal-hint">Scroll or drag to move<br>Click a work to inspect</p>
+  </div>
+</div>
+
 <script>
-{const G=$('gal'),cv=$('room'),c=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const R=1400,HW=430,N=27,STEP=Math.PI*2/N,SEG=Math.PI/90,pics=W.map(([k])=>{const i=new Image();i.src=`v/${k}.jpg`;return i});
-let hz=.39,at=0,to=0,shown=-1,drag=null,w=0,h=0,f=0,hits=[];const Y=.17,cy=Math.cos(Y),sy=Math.sin(Y);
-function P(r,rel,y){const x=-R+r*Math.cos(rel),z=r*Math.sin(rel),X=x*cy+z*sy,Z=-x*sy+z*cy;return[w/2+f*X/Z,h*hz-f*(y-200)/Z,Z]}
-function size(){const q=Math.min(2,devicePixelRatio||1);w=innerWidth;h=innerHeight;hz=w<h?.46:.39;cv.width=w*q;cv.height=h*q;c.setTransform(q,0,0,q,0,0);f=Math.max(w*.42,Math.min(h*.78,w*.9))}
-const quad=(p,fill)=>{c.beginPath();p.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.fillStyle=fill;c.fill()};
-/* a flat rectangle wrapped onto a curved wall */
-function wrap(img,r,a0,a1,y0,y1,flip){const s0=P(r,a0,200),s1=P(r,a1,200),n=Math.max(8,Math.min(160,Math.abs(s1[0]-s0[0])/2|0)),sw=img.width/n;for(let i=0;i<n;i++){const u=flip?a1-(a1-a0)*i/n:a0+(a1-a0)*i/n,v=flip?a1-(a1-a0)*(i+1)/n:a0+(a1-a0)*(i+1)/n;
-const A=P(r,u,y1),B=P(r,v,y1),C=P(r,u,y0),D=P(r,v,y0);if(A[2]<90||B[2]<90)continue;
-c.save();c.globalCompositeOperation='darken';c.transform((B[0]-A[0])/sw,(B[1]-A[1])/sw,0,(C[1]-A[1]+D[1]-B[1])/2/img.height,A[0],A[1]);c.drawImage(img,i*sw,0,sw,img.height,0,0,sw+1.5,img.height);c.restore()}}
-/* each painting is composed once: wooden frame, then the drawing cropped to fit */
-const framed=[],label=[],soft=['mask','halo'].map(n=>{const i=new Image();i.src=`v/${n}.webp`;i.onload=()=>pics.forEach((p,j)=>p.complete&&compose(j));return i});
-function compose(j){const im=pics[j];if(!im.naturalWidth)return;if(!soft.every(i=>i.naturalWidth))return;const o=document.createElement('canvas');o.width=500;o.height=680;const x=o.getContext('2d');
-const q=document.createElement('canvas');q.width=430;q.height=590;const y=q.getContext('2d');const s=Math.max(430/im.width,590/im.height),sw=430/s,sh=590/s;
-y.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,0,0,430,590);y.globalCompositeOperation='destination-in';y.drawImage(soft[0],0,0,430,590);x.fillStyle='#fff';x.fillRect(0,0,500,680);x.drawImage(soft[1],0,0,500,680);x.drawImage(q,35,45);framed[j]=o;
-const l=document.createElement('canvas');l.width=500;l.height=150;const t=l.getContext('2d');t.fillStyle='#3b3652';t.font='500 42px Montserrat,sans-serif';t.fillText('Hadjer Bessai',6,45);t.font='italic 300 42px Montserrat,sans-serif';t.fillText(W[j][1],6,95);label[j]=l}
-function draw(){c.fillStyle='#fbf1de';c.fillRect(0,0,w,h);const g=c.createLinearGradient(0,h*hz,0,h);g.addColorStop(0,'#f7e8cb');g.addColorStop(1,'#eed9b0');
-const items=[];for(const r of[R-HW,R+HW]){for(let a=-.4;a<2.9;a+=SEG){const m=P(r,a+SEG/2,0);if(m[2]>60)items.push({d:Math.hypot(m[2],m[0]-w/2),r,a})}}
-quad([[0,h*hz],[w,h*hz],[w,h],[0,h]],g);
-for(let i=0;i<N;i++){const rel=((((i*STEP+(i%2?.27:.44)-at+.6)%6.2832)+6.2832)%6.2832)-.6,r=i%2?R+HW:R-HW,half=145/r,m=P(r,rel,200);
-if(rel>-.3&&rel<2.6&&m[2]>90)items.push({d:Math.hypot(m[2],m[0]-w/2)-140,r,a:rel,half,j:i%W.length,pic:1})}
-items.sort((p,q)=>q.d-p.d);hits=[];
-for(const it of items){const{r,a}=it;if(!it.pic){const A=P(r,a,900),B=P(r,a+SEG*1.08,900),C=P(r,a+SEG*1.08,0),D=P(r,a,0);if(A[2]<60||B[2]<60)continue;
-const k=Math.min(1,D[2]/3200),lg=c.createLinearGradient(0,h*.05,0,D[1]);lg.addColorStop(0,`rgb(${253},${247-k*4|0},${233-k*10|0})`);lg.addColorStop(.6,'#fffaee');lg.addColorStop(1,`rgb(249,${237+k*4|0},${212+k*8|0})`);quad([A,B,C,D],lg);continue}
-const fr=framed[it.j];if(!fr)continue;const a0=a-it.half,a1=a+it.half,flip=r>R;
-const box=[P(r,a0,390),P(r,a1,390),P(r,a1,40),P(r,a0,40)];if(box.some(p=>p[2]<90))continue;
-wrap(fr,r,a0,a1,40,390,flip);const l=label[it.j],la=.6*it.half*2;wrap(l,r,flip?a1-la:a0,flip?a1:a0+la,-50,10,flip);hits.push({box,j:it.j})}}
-function frame(){if(!G.hidden){at+=(to-at)*(calm?1:.08);draw();let best=0,j=shown<0?0:shown;for(const t of hits){const p=t.box,x=(p[0][0]+p[1][0])/2,size=p[3][1]-p[0][1];if(x>0&&x<w&&size>best){best=size;j=t.j}}
-if(j!==shown){shown=j;$('name').textContent=W[j][1]}}requestAnimationFrame(frame)}
-function hit(x,y){for(let i=hits.length-1;i>=0;i--){const p=hits[i].box;let s=0;for(let k=0;k<4;k++){const a=p[k],b=p[(k+1)%4];s+=Math.sign((b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]))}if(Math.abs(s)===4)return hits[i]}}
-function look(j){const[k,t]=W[j];$('story').textContent=STORY[k];$('nm').innerHTML=['cafe','tea','studio','snow','swans'].includes(k)?`<video src="v/${k}.mp4" poster="v/${k}.jpg" autoplay muted loop playsinline></video>`:`<img alt="${t}" src="v/${k}.jpg">`;$('nt').textContent=t;$('near').showModal()}
-$('tell').onclick=()=>look(Math.max(0,shown));
-$('nx').onclick=()=>$('near').close();$('near').onclose=()=>$('nm').innerHTML='';
-G.addEventListener('wheel',e=>to+=(e.deltaY+e.deltaX)*.0012,{passive:true});
-cv.onpointerdown=e=>{drag={x:e.clientX,to,moved:false};cv.setPointerCapture(e.pointerId)};
-cv.onpointermove=e=>{if(!drag){cv.style.cursor=hit(e.clientX,e.clientY)?'pointer':'grab';return}const d=drag.x-e.clientX;if(Math.abs(d)>6)drag.moved=true;to=drag.to+d*.0035};
-cv.onpointerup=e=>{if(drag&&!drag.moved){const t=hit(e.clientX,e.clientY);if(t)look(t.j)}drag=null};cv.onpointercancel=()=>drag=null;
-$('fw').onclick=()=>to+=STEP;$('bk').onclick=()=>to-=STEP;
-addEventListener('keydown',e=>{if(G.hidden||$('near').open)return;if(e.key==='ArrowRight'||e.key==='ArrowUp')to+=STEP;if(e.key==='ArrowLeft'||e.key==='ArrowDown')to-=STEP;const k=+e.key;if(k>0)look(k-1)});
-function room(on){G.hidden=!on;$('toGal').hidden=true;document.body.style.overflow=on?'hidden':''}
-$('toList').onclick=()=>{room(false)};$('toGal').onclick=()=>room(true);
-pics.forEach((i,j)=>i.addEventListener('load',()=>compose(j)));addEventListener('resize',size);size();room(false);frame();window.look=look;window.walk=()=>room(true)}
+const STORY = {
+  girl: "She said she would only borrow one. Then there was the pink one with her name on it, and Little Women, which she has read before and will read again. Now her chin is up, her arms are complaining, and she is not putting a single book back.",
+  cafe: "The lamp outside has just come on and the stones are still wet. She holds the cup close, more for her hands than for the taste. Her books wait on the table. For once, nobody is waiting for her.",
+  tea: "It rained hard enough to fill every dip in the pavement. They came in to wait it out and ordered tea. The rain may have stopped a while ago. Neither of them has looked.",
+  lovers: "Two stools, one small counter, and a sign that says open. He leans back as if he has all afternoon. She is in the middle of telling him something, and by the look of it, he wants the ending.",
+  books: "A yellow building that leans a little, leaves spilling from the top, and books crowded into one dark doorway. Above it, the sign says Hadjer’s Books. Some places are drawn first and hoped for afterwards.",
+  read: "The tall window is open to the whole city, and she has turned her chair to her book instead. The shawl has slipped. The tea has probably gone cold. She will look up at the end of the chapter, or the one after.",
+  studio: "The page in front of her was behaving until a moment ago. She closed her eyes to find one word, and the others took their chance to leave. She isn’t chasing them yet. The good ones come back.",
+  snow: "She stopped in the middle of her walk, hands deep in her pockets. The red scarf is the loudest thing for miles. Let it snow, the drawing says three times, the way you do when you don’t want something to end.",
+  swans: "The lilies were busy being bright and dropping petals everywhere. The two swans didn’t notice. They bowed their heads towards each other and stayed like that, which is a whole conversation if you are a swan."
+};
+
+const W = [
+  ['girl',   'The book carrier',    'Books & pages'],
+  ['cafe',   'Le Coin Doux',        'Rainy cafés'],
+  ['tea',    'Tea for two',         'Rainy cafés'],
+  ['lovers', 'Tea lovers',          'Rainy cafés'],
+  ['books',  'Hadjer’s Books',      'Books & pages'],
+  ['read',   'The quiet chapter',   'Books & pages'],
+  ['studio', 'Loose pages',         'Books & pages'],
+  ['snow',   'Let it snow',         'Quiet seasons'],
+  ['swans',  'Stillness in motion', 'Quiet seasons']
+];
+
+const ROOMS = {
+  cafes: {
+    num: '01',
+    title: 'Rainy cafés',
+    lead: 'Evening lamps, wet stone, and unhurried tea.',
+    cover: 'cafe',
+    keys: ['cafe', 'tea', 'lovers']
+  },
+  books: {
+    num: '02',
+    title: 'Books & pages',
+    lead: 'Quiet rooms, tall stacks, and crooked bookshops.',
+    cover: 'books',
+    keys: ['girl', 'books', 'read', 'studio']
+  },
+  seasons: {
+    num: '03',
+    title: 'Quiet seasons',
+    lead: 'Still water, winter light, and unhurried walks.',
+    cover: 'swans',
+    keys: ['snow', 'swans']
+  }
+};
+
+const VIDEOS = new Set(['cafe', 'tea', 'studio', 'snow', 'swans']);
+const imgSrc = k => `v/${k === 'girl' ? 'girl_hd' : k}.jpg`;
+const daySrc = k => `v/${k}_day.jpg`;
+const $ = id => document.getElementById(id);
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const findWork = k => W.findIndex(w => w[0] === k);
+
+let observer = null;
+function watchVideos() {
+  if (observer) observer.disconnect();
+  if (calm) return;
+  observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause();
+    });
+  }, { threshold: 0.25 });
+  document.querySelectorAll('#app video').forEach(v => observer.observe(v));
+}
+
+function render() {
+  const hash = location.hash.slice(1);
+  const room = ROOMS[hash];
+  const app = $('app');
+  $('nav-work').classList.toggle('active', !room);
+
+  if (room) {
+    app.innerHTML = `
+      <section class="room-header">
+        <a class="back-link" href="#home">&larr; Back to index</a>
+        <p class="eyebrow">Room ${room.num} — ${room.keys.length} works</p>
+        <h1>${room.title}</h1>
+        <p class="room-lead">${room.lead}</p>
+      </section>
+      <div>
+        ${room.keys.map((k, i) => {
+          const idx = findWork(k);
+          const [, title] = W[idx];
+          const isVid = VIDEOS.has(k);
+          return `
+            <article class="piece">
+              <div class="piece-media">
+                <div class="piece-frame" data-frame="${k}">
+                  <button type="button" class="media-btn" data-open="${idx}" aria-label="Inspect ${title}">
+                    ${isVid
+                      ? `<video muted loop playsinline preload="metadata" poster="${imgSrc(k)}" src="v/${k}.mp4"></video>`
+                      : `<img src="${imgSrc(k)}" alt="${title}" loading="lazy">`}
+                    <img class="sketch-img" src="${daySrc(k)}" alt="${title} sketch" loading="lazy">
+                  </button>
+                  <div class="media-controls">
+                    <div class="toggle-group">
+                      <button type="button" class="mini-btn" data-mode="final" aria-pressed="true">Final</button>
+                      <button type="button" class="mini-btn" data-mode="sketch" aria-pressed="false">Sketch</button>
+                    </div>
+                    <button type="button" class="mini-btn accent-hover" data-open="${idx}">Expand &nearr;</button>
+                  </div>
+                </div>
+              </div>
+              <div class="piece-body">
+                <p class="idx">0${i + 1} / 0${room.keys.length}${isVid ? ' &middot; Loop' : ''}</p>
+                <h3>${title}</h3>
+                <p class="story">${STORY[k]}</p>
+                <div class="piece-actions">
+                  <button type="button" class="btn btn-outline" data-open="${idx}">Inspect work</button>
+                  <button type="button" class="btn-link" data-postcard="${idx}">Send as postcard</button>
+                </div>
+              </div>
+            </article>`;
+        }).join('')}
+      </div>
+    `;
+
+    app.querySelectorAll('.piece-frame').forEach(frame => {
+      const fBtn = frame.querySelector('[data-mode="final"]');
+      const sBtn = frame.querySelector('[data-mode="sketch"]');
+      fBtn.onclick = () => {
+        frame.classList.remove('show-sketch');
+        fBtn.setAttribute('aria-pressed', 'true');
+        sBtn.setAttribute('aria-pressed', 'false');
+      };
+      sBtn.onclick = () => {
+        frame.classList.add('show-sketch');
+        fBtn.setAttribute('aria-pressed', 'false');
+        sBtn.setAttribute('aria-pressed', 'true');
+      };
+    });
+
+    app.querySelectorAll('[data-open]').forEach(el => {
+      el.onclick = () => look(+el.dataset.open);
+    });
+    app.querySelectorAll('[data-postcard]').forEach(el => {
+      el.onclick = () => openPost(+el.dataset.postcard);
+    });
+
+    watchVideos();
+    scrollTo(0, 0);
+    return;
+  }
+
+  // Home / index view
+  if (observer) observer.disconnect();
+  app.innerHTML = `
+    <section class="hero">
+      <p class="eyebrow">Architecture &amp; Illustration</p>
+      <h1 class="hero-title">Hadjer Bessai</h1>
+      <p class="hero-sub">Architect and illustrator drawn to quiet spaces, rainy cafés, crowded bookshelves, and slow light.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#rooms">Explore rooms</a>
+        <button type="button" class="btn btn-outline" id="home-gal">Walk the gallery</button>
+        <button type="button" class="btn-link" id="home-post">Make a postcard</button>
+      </div>
+    </section>
+
+    <section class="section" id="rooms">
+      <div class="section-head">
+        <h2>Selected Rooms</h2>
+        <span>03 Collections</span>
+      </div>
+      <div class="rooms-grid">
+        ${Object.entries(ROOMS).map(([id, r]) => `
+          <a class="room-card" href="#${id}">
+            <div class="mat">
+              <div class="mat-crop">
+                <img src="${imgSrc(r.cover)}" alt="${r.title}">
+              </div>
+            </div>
+            <div class="room-meta">
+              <h3 class="room-title">${r.title}</h3>
+              <span class="room-num">${r.num} &middot; ${r.keys.length} works</span>
+            </div>
+            <p class="room-desc">${r.lead}</p>
+          </a>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="section" id="archive">
+      <div class="section-head">
+        <h2>Complete Archive</h2>
+        <span>0${W.length} Works</span>
+      </div>
+      <div class="archive-list">
+        ${W.map(([, title, cat], i) => `
+          <button type="button" class="archive-row" data-open="${i}">
+            <span class="idx">0${i + 1}</span>
+            <span class="title">${title}</span>
+            <span class="cat">${cat}</span>
+            <span class="arr">&nearr;</span>
+          </button>
+        `).join('')}
+      </div>
+    </section>
+  `;
+
+  $('home-gal').onclick = () => walk();
+  $('home-post').onclick = () => openPost(0);
+  app.querySelectorAll('[data-open]').forEach(el => {
+    el.onclick = () => look(+el.dataset.open);
+  });
+
+  if (hash === 'rooms' || hash === 'archive') {
+    setTimeout(() => $(hash)?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }), 20);
+  } else {
+    scrollTo(0, 0);
+  }
+}
+
+addEventListener('hashchange', render);
+
+/* Lightbox */
+let nearIdx = 0;
+function setNearMode(sketch) {
+  $('near-media').classList.toggle('show-sketch', sketch);
+  $('near-final').setAttribute('aria-pressed', String(!sketch));
+  $('near-sketch').setAttribute('aria-pressed', String(sketch));
+}
+function look(j) {
+  nearIdx = j;
+  const [k, title, room] = W[j];
+  const isVid = VIDEOS.has(k);
+  $('near-room').textContent = room;
+  $('near-type').textContent = isVid ? 'Animated Loop' : 'Illustration';
+  $('nt').textContent = title;
+  $('story').textContent = STORY[k];
+  $('nm').innerHTML = isVid
+    ? `<video src="v/${k}.mp4" poster="${imgSrc(k)}" autoplay muted loop playsinline></video><img class="sketch-img" src="${daySrc(k)}" alt="${title} sketch">`
+    : `<img src="${imgSrc(k)}" alt="${title}"><img class="sketch-img" src="${daySrc(k)}" alt="${title} sketch">`;
+  setNearMode(false);
+  $('near').showModal();
+}
+$('near-final').onclick = () => setNearMode(false);
+$('near-sketch').onclick = () => setNearMode(true);
+$('nx').onclick = () => $('near').close();
+$('near-postcard').onclick = () => { $('near').close(); openPost(nearIdx); };
+$('near').onclose = () => { $('nm').innerHTML = ''; };
+$('near').onclick = e => { if (e.target === $('near')) $('near').close(); };
+
+/* Postcard Studio */
+const card = $('card'), ctx = card.getContext('2d');
+const loadImg = s => new Promise(res => {
+  const i = new Image();
+  i.onload = () => res(i);
+  i.src = s;
+});
+
+let postIdx = 0, back = false, pic = null, line = null;
+const strokes = [];
+
+W.forEach(([k, title], i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.style.backgroundImage = `url(${imgSrc(k)})`;
+  b.setAttribute('aria-label', `Select ${title}`);
+  b.onclick = async () => {
+    postIdx = i;
+    back = false;
+    updatePicks();
+    pic = await loadImg(imgSrc(k));
+    paint();
+  };
+  $('picks').append(b);
+});
+
+function updatePicks() {
+  [...$('picks').children].forEach((b, i) => b.classList.toggle('selected', i === postIdx));
+}
+
+function paint(side = back) {
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, 1500, 1000);
+  ctx.strokeStyle = '#E4E0D8';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(20, 20, 1460, 960);
+
+  if (!side) {
+    if (!pic) return;
+    const s = Math.min(1340 / pic.width, 810 / pic.height);
+    const w = pic.width * s, h = pic.height * s;
+    ctx.drawImage(pic, 750 - w / 2, 54, w, h);
+    ctx.fillStyle = '#161616';
+    ctx.textAlign = 'center';
+    ctx.font = '500 28px "Montserrat",sans-serif';
+    ctx.fillText(W[postIdx][1].toUpperCase(), 750, 932);
+    return;
+  }
+
+  // Stamp outline
+  ctx.strokeStyle = '#E4E0D8';
+  ctx.lineWidth = 3;
+  ctx.strokeRect(1310, 64, 120, 148);
+  ctx.fillStyle = '#595652';
+  ctx.textAlign = 'center';
+  ctx.font = '500 16px "Montserrat",sans-serif';
+  ctx.fillText('STAMP', 1370, 144);
+
+  // Message
+  const m = $('msg').value;
+  ctx.fillStyle = '#161616';
+  ctx.textAlign = 'center';
+  let size = 46;
+  do {
+    ctx.font = `300 ${size}px "Montserrat",sans-serif`;
+    size -= 2;
+  } while (size > 22 && ctx.measureText(m).width > 1200);
+  ctx.fillText(m, 750, 240);
+
+  // Signature
+  ctx.fillStyle = '#161616';
+  ctx.font = '400 54px "La Belle Aurore",cursive';
+  ctx.fillText('Hadjer Bessai', 750, 922);
+
+  // Doodles
+  ctx.strokeStyle = '#8C3238';
+  ctx.lineWidth = 5;
+  ctx.lineCap = ctx.lineJoin = 'round';
+  strokes.forEach(l => {
+    ctx.beginPath();
+    l.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+    ctx.stroke();
+  });
+}
+
+const pointerPos = e => {
+  const r = card.getBoundingClientRect();
+  return [(e.clientX - r.left) * 1500 / r.width, (e.clientY - r.top) * 1000 / r.height];
+};
+card.onpointerdown = e => {
+  if (!back) return;
+  card.setPointerCapture(e.pointerId);
+  strokes.push(line = [pointerPos(e)]);
+};
+card.onpointermove = e => {
+  if (!line) return;
+  line.push(pointerPos(e));
+  paint();
+};
+card.onpointerup = card.onpointercancel = () => { line = null; };
+
+async function openPost(i = postIdx) {
+  postIdx = i;
+  back = false;
+  $('out').innerHTML = '';
+  $('flip').textContent = 'Turn over';
+  updatePicks();
+  $('post').showModal();
+  if (document.fonts) await document.fonts.ready;
+  pic = await loadImg(imgSrc(W[postIdx][0]));
+  paint();
+}
+$('close').onclick = () => $('post').close();
+$('post').onclick = e => { if (e.target === $('post')) $('post').close(); };
+$('flip').onclick = () => {
+  back = !back;
+  $('flip').textContent = back ? 'View front' : 'Turn over';
+  paint();
+};
+$('msg').oninput = () => {
+  back = true;
+  $('flip').textContent = 'View front';
+  paint();
+};
+$('undo').onclick = () => { strokes.pop(); paint(); };
+$('clear-draw').onclick = () => { strokes.length = 0; paint(); };
+
+let dl = null;
+window.claude?.use?.('downloads').then(d => { dl = d; });
+
+$('save').onclick = async () => {
+  if (!pic) return;
+  const o = document.createElement('canvas');
+  o.width = 1500;
+  o.height = 2040;
+  const g = o.getContext('2d');
+  g.fillStyle = '#FAF9F6';
+  g.fillRect(0, 0, o.width, o.height);
+  paint(false); g.drawImage(card, 0, 0);
+  paint(true);  g.drawImage(card, 0, 1040);
+  paint();
+
+  const blob = await new Promise(r => o.toBlob(r, 'image/png'));
+  if (dl) {
+    try { await dl.save({ filename: 'hadjer-postcard.png', data: blob }); return; } catch {}
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'hadjer-postcard.png';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+  const img = new Image();
+  img.src = o.toDataURL('image/png');
+  img.alt = 'Saved postcard preview';
+  $('out').replaceChildren('Downloaded. On mobile, press and hold below to save:', img);
+};
+
+/* Nav bindings */
+$('nav-gal').onclick = () => walk();
+$('ft-gal').onclick = () => walk();
+$('nav-post').onclick = () => openPost(postIdx);
+$('ft-post').onclick = () => openPost(postIdx);
+
+/* Minimalist Curved Gallery */
+{
+  const G = $('gal'), cv = $('room'), c = cv.getContext('2d');
+  const R = 1400, HW = 430, N = 27, STEP = Math.PI * 2 / N, SEG = Math.PI / 90;
+  const pics = W.map(([k]) => {
+    const i = new Image();
+    i.src = imgSrc(k);
+    return i;
+  });
+
+  let hz = .39, at = 0, to = 0, shown = -1, drag = null, w = 0, h = 0, f = 0, hits = [];
+  const Y = .17, cy = Math.cos(Y), sy = Math.sin(Y);
+  const framed = [], label = [];
+
+  function P(r, rel, y) {
+    const x = -R + r * Math.cos(rel), z = r * Math.sin(rel);
+    const X = x * cy + z * sy, Z = -x * sy + z * cy;
+    return [w / 2 + f * X / Z, h * hz - f * (y - 200) / Z, Z];
+  }
+  function size() {
+    const q = Math.min(2, devicePixelRatio || 1);
+    w = innerWidth; h = innerHeight;
+    hz = w < h ? .46 : .39;
+    cv.width = w * q; cv.height = h * q;
+    c.setTransform(q, 0, 0, q, 0, 0);
+    f = Math.max(w * .42, Math.min(h * .78, w * .9));
+  }
+  const quad = (p, fill) => {
+    c.beginPath();
+    p.forEach((v, i) => i ? c.lineTo(v[0], v[1]) : c.moveTo(v[0], v[1]));
+    c.fillStyle = fill;
+    c.fill();
+  };
+  function wrap(img, r, a0, a1, y0, y1, flip) {
+    const s0 = P(r, a0, 200), s1 = P(r, a1, 200);
+    const n = Math.max(8, Math.min(160, Math.abs(s1[0] - s0[0]) / 2 | 0));
+    const sw = img.width / n;
+    for (let i = 0; i < n; i++) {
+      const u = flip ? a1 - (a1 - a0) * i / n : a0 + (a1 - a0) * i / n;
+      const v = flip ? a1 - (a1 - a0) * (i + 1) / n : a0 + (a1 - a0) * (i + 1) / n;
+      const A = P(r, u, y1), B = P(r, v, y1), C = P(r, u, y0), D = P(r, v, y0);
+      if (A[2] < 90 || B[2] < 90) continue;
+      c.save();
+      c.transform((B[0] - A[0]) / sw, (B[1] - A[1]) / sw, 0, (C[1] - A[1] + D[1] - B[1]) / 2 / img.height, A[0], A[1]);
+      c.drawImage(img, i * sw, 0, sw, img.height, 0, 0, sw + 1.5, img.height);
+      c.restore();
+    }
+  }
+  function compose(j) {
+    const im = pics[j];
+    if (!im.naturalWidth) return;
+
+    const o = document.createElement('canvas');
+    o.width = 500; o.height = 680;
+    const x = o.getContext('2d');
+    // Crisp dark gallery frame + pure white mat
+    x.fillStyle = '#161616';
+    x.fillRect(0, 0, 500, 680);
+    x.fillStyle = '#FFFFFF';
+    x.fillRect(8, 8, 484, 664);
+    x.strokeStyle = '#E4E0D8';
+    x.lineWidth = 2;
+    x.strokeRect(32, 32, 436, 616);
+
+    const s = Math.max(430 / im.width, 610 / im.height);
+    const sw = 430 / s, sh = 610 / s;
+    x.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, 35, 35, 430, 610);
+    framed[j] = o;
+
+    // Minimalist wall plaque using Montserrat + La Belle Aurore
+    const l = document.createElement('canvas');
+    l.width = 500; l.height = 140;
+    const t = l.getContext('2d');
+    t.fillStyle = '#161616';
+    t.font = '500 30px "Montserrat",sans-serif';
+    t.fillText(W[j][1].toUpperCase(), 4, 42);
+    t.fillStyle = '#595652';
+    t.font = '400 42px "La Belle Aurore",cursive';
+    t.fillText('Hadjer Bessai', 4, 96);
+    label[j] = l;
+  }
+
+  function draw() {
+    c.fillStyle = '#FAF9F6';
+    c.fillRect(0, 0, w, h);
+
+    // Clean gallery floor
+    const g = c.createLinearGradient(0, h * hz, 0, h);
+    g.addColorStop(0, '#EFECE6');
+    g.addColorStop(1, '#E4DFD6');
+    quad([[0, h * hz], [w, h * hz], [w, h], [0, h]], g);
+
+    const items = [];
+    for (const r of [R - HW, R + HW]) {
+      for (let a = -.4; a < 2.9; a += SEG) {
+        const m = P(r, a + SEG / 2, 0);
+        if (m[2] > 60) items.push({ d: Math.hypot(m[2], m[0] - w / 2), r, a });
+      }
+    }
+    for (let i = 0; i < N; i++) {
+      const rel = ((((i * STEP + (i % 2 ? .27 : .44) - at + .6) % 6.2832) + 6.2832) % 6.2832) - .6;
+      const r = i % 2 ? R + HW : R - HW, half = 145 / r, m = P(r, rel, 200);
+      if (rel > -.3 && rel < 2.6 && m[2] > 90) {
+        items.push({ d: Math.hypot(m[2], m[0] - w / 2) - 140, r, a: rel, half, j: i % W.length, pic: 1 });
+      }
+    }
+    items.sort((p, q) => q.d - p.d);
+    hits = [];
+
+    for (const it of items) {
+      const { r, a } = it;
+      if (!it.pic) {
+        const A = P(r, a, 900), B = P(r, a + SEG * 1.08, 900), C = P(r, a + SEG * 1.08, 0), D = P(r, a, 0);
+        if (A[2] < 60 || B[2] < 60) continue;
+        const k = Math.min(1, D[2] / 3200);
+        const lg = c.createLinearGradient(0, h * .05, 0, D[1]);
+        lg.addColorStop(0, `rgb(${250 - k * 6 | 0},${249 - k * 6 | 0},${246 - k * 8 | 0})`);
+        lg.addColorStop(.65, '#FAF9F6');
+        lg.addColorStop(1, `rgb(${242 - k * 6 | 0},${239 - k * 6 | 0},${233 - k * 6 | 0})`);
+        quad([A, B, C, D], lg);
+        continue;
+      }
+      const fr = framed[it.j];
+      if (!fr) continue;
+      const a0 = a - it.half, a1 = a + it.half, flip = r > R;
+      const box = [P(r, a0, 390), P(r, a1, 390), P(r, a1, 40), P(r, a0, 40)];
+      if (box.some(p => p[2] < 90)) continue;
+      quad([P(r, a0, 375), P(r, a1, 375), P(r, a1, 22), P(r, a0, 22)], 'rgba(22,22,22,.07)');
+      wrap(fr, r, a0, a1, 40, 390, flip);
+      const l = label[it.j], la = .62 * it.half * 2;
+      wrap(l, r, flip ? a1 - la : a0, flip ? a1 : a0 + la, -56, 4, flip);
+      hits.push({ box, j: it.j });
+    }
+  }
+
+  function frame() {
+    if (!G.hidden) {
+      at += (to - at) * (calm ? 1 : .08);
+      draw();
+      let best = 0, j = shown < 0 ? 0 : shown;
+      for (const t of hits) {
+        const p = t.box, x = (p[0][0] + p[1][0]) / 2, sz = p[3][1] - p[0][1];
+        if (x > 0 && x < w && sz > best) { best = sz; j = t.j; }
+      }
+      if (j !== shown) { shown = j; $('name').textContent = W[j][1]; }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function hit(x, y) {
+    for (let i = hits.length - 1; i >= 0; i--) {
+      const p = hits[i].box;
+      let s = 0;
+      for (let k = 0; k < 4; k++) {
+        const a = p[k], b = p[(k + 1) % 4];
+        s += Math.sign((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]));
+      }
+      if (Math.abs(s) === 4) return hits[i];
+    }
+  }
+
+  $('tell').onclick = () => look(Math.max(0, shown));
+  G.addEventListener('wheel', e => { to += (e.deltaY + e.deltaX) * .0012; }, { passive: true });
+  cv.onpointerdown = e => { drag = { x: e.clientX, to, moved: false }; cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = e => {
+    if (!drag) { cv.style.cursor = hit(e.clientX, e.clientY) ? 'pointer' : 'grab'; return; }
+    const d = drag.x - e.clientX;
+    if (Math.abs(d) > 6) drag.moved = true;
+    to = drag.to + d * .0035;
+  };
+  cv.onpointerup = e => {
+    if (drag && !drag.moved) { const t = hit(e.clientX, e.clientY); if (t) look(t.j); }
+    drag = null;
+  };
+  cv.onpointercancel = () => { drag = null; };
+  $('fw').onclick = () => { to += STEP; };
+  $('bk').onclick = () => { to -= STEP; };
+
+  addEventListener('keydown', e => {
+    if (G.hidden || $('near').open || $('post').open) return;
+    if (e.key === 'Escape') { room(false); return; }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') to += STEP;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') to -= STEP;
+    const k = +e.key;
+    if (k > 0 && k <= W.length) look(k - 1);
+  });
+
+  function room(on) {
+    G.hidden = !on;
+    document.body.style.overflow = on ? 'hidden' : '';
+  }
+  $('toList').onclick = () => room(false);
+
+  pics.forEach((im, j) => {
+    if (im.complete && im.naturalWidth) compose(j);
+    im.addEventListener('load', () => compose(j));
+  });
+  if (document.fonts) {
+    document.fonts.ready.then(() => pics.forEach((im, j) => { if (im.naturalWidth) compose(j); }));
+  }
+
+  addEventListener('resize', size);
+  size();
+  room(false);
+  frame();
+  window.walk = () => room(true);
+}
+
+render();
 </script>
-<script>go()</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500&display=swap">
-<style>
-body{background:url(v/sky.jpg) center top/cover fixed,#bfdcec}
-.house{background:#f4f0e1}
-h1,.piece h3,.hand{font-family:"EB Garamond",Georgia,serif;font-weight:500}h1{rotate:0deg}.hand{font-style:italic}
-.doors{border:0;margin:40px -5vw -60px;padding:120px 5vw 140px;background:url(v/meadow.webp) center/100% 100%}
-.piece{max-width:none;margin:0 -5vw;padding:70px 5vw}.piece:nth-of-type(even){background:url(v/meadow.webp) center/100% 100%}
-.piece>div{color:#2f3326}.piece:nth-of-type(even)>div{background:#f4f0e1e8;padding:18px 22px;border-radius:18px}
-.leaf{position:fixed;top:-30px;z-index:5;pointer-events:none;width:16px;height:10px;border-radius:90% 0;animation:leaf linear infinite}
-@keyframes leaf{to{transform:translate(90px,108vh) rotate(420deg)}}
-@media(prefers-reduced-motion:reduce){.leaf{display:none}}
-</style>
-<script>
-for(let i=0;i<12;i++){const l=document.createElement('i'),t=12+Math.random()*10;l.className='leaf';l.setAttribute('aria-hidden','true');
-l.style.cssText=`left:${Math.random()*100}vw;background:${['#c9772f','#d9a441','#8a9a5b'][i%3]};animation-duration:${t}s;animation-delay:${-Math.random()*t}s;scale:${.7+Math.random()*.7}`;document.body.append(l)}
-</script>
-<style>
-.arch img,.pic{border:0;box-shadow:none;border-radius:0;-webkit-mask:url(v/mask.webp) center/100% 100%;mask:url(v/mask.webp) center/100% 100%;position:relative}
-.arch,.piece>button{position:relative;isolation:isolate}
-.arch::before,.piece>button::before{content:"";position:absolute;z-index:-1;left:-16%;top:-9%;width:132%;aspect-ratio:3/4;background:url(v/halo.webp) center/100% 100%}
-</style>
-</body></html>
+</body>
+</html>
